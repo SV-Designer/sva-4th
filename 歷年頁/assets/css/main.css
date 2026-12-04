@@ -1,0 +1,1210 @@
+/* StreetVoice Awards — 第四屆視覺（KV：動畫風藍天＋立體 SV AWARDS） */
+:root {
+  --sky-950: #061a4a;
+  --sky-900: #0a2c78;
+  --sky-800: #0f3f9e;
+  --sky-700: #1556c9;
+  --sky-600: #1f6fe0;
+  --sky-500: #3388f0;
+  --sky-300: #8ccaff;
+  --sky-100: #e2f2ff;
+  --cloud: #f7f9fd;
+  --paper: #eef4fb;
+  --ink: #0b1d48;
+  --ink-2: #3a4d7a;
+  --sun: #ffe03d;
+  --sun-2: #f4c514;
+  --flag: #ef4a36;
+  --grass: #2d9c62;
+
+  --f-display: "Archivo", "Noto Sans TC", system-ui, sans-serif;
+  --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+
+  --pad: clamp(20px, 4.2vw, 72px);
+  --max: 1440px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-io: cubic-bezier(.7, 0, .2, 1);
+  --nav-h: 76px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 80px; overflow-x: clip; }
+/* ↑ 主視覺釘住時以含捲軸的視窗寬計算，有實體捲軸的電腦（Windows、外接滑鼠的 Mac）會多出 15～30px 可以左右捲，這裡切掉 */
+body {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--sky-600);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "palt" 0;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+::selection { background: var(--sun); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 200; background: var(--sun); color: var(--ink); padding: 10px 16px; font-weight: 700; border-radius: 6px; transition: top .2s; }
+.skip:focus { top: 12px; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- 品牌符號：三條黃色驚嘆條 ---------- */
+.bars { width: 1.6em; height: auto; fill: var(--sun); flex: none; overflow: visible; }
+.bars path { stroke: #c99a00; stroke-width: 2.6; /* 11-27 換成 Figma 16:32 形狀，viewBox 變大約 2.2 倍，線寬跟著放大 */ stroke-linejoin: round; paint-order: stroke; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .7em;
+  font-family: var(--f-display); font-style: italic; font-weight: 800; font-stretch: 112%;
+  font-size: clamp(13px, 1vw, 15px); letter-spacing: .14em; text-transform: uppercase;
+  color: #fff; margin-bottom: clamp(18px, 2vw, 28px);
+}
+.eyebrow--ink { color: var(--sky-700); }
+.eyebrow .bars { width: 1.9em; }
+
+.h2 {
+  font-weight: 900; font-size: clamp(40px, 6.4vw, 104px); line-height: 1.04; letter-spacing: .02em;
+}
+
+/* ---------- Loader ---------- */
+.loader { display: none; }
+.js .loader {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 300;
+  background: var(--sky-600);
+  color: #fff;
+}
+.loader__inner { display: grid; justify-items: center; gap: 10px; }
+.loader__bars { width: 84px; }
+.loader__bars path { transform-box: fill-box; transform-origin: 50% 100%; animation: bounce 1s var(--ease) infinite; }
+.loader__bars path:nth-child(2) { animation-delay: .1s; }
+.loader__bars path:nth-child(3) { animation-delay: .2s; }
+@keyframes bounce { 0%, 100% { transform: translateY(0) scaleY(1); } 40% { transform: translateY(-14%) scaleY(1.08); } 60% { transform: translateY(0) scaleY(.92); } }
+.loader__num {
+  font-family: var(--f-display); font-style: italic; font-weight: 900; font-stretch: 125%;
+  font-size: clamp(56px, 9vw, 120px); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.loader__num::after { content: "%"; font-size: .36em; vertical-align: top; margin-left: .1em; }
+.loader__label { font-family: var(--f-display); font-weight: 700; font-stretch: 112%; letter-spacing: .3em; text-transform: uppercase; font-size: 12px; opacity: .8; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding-inline: var(--pad);
+  color: #fff;
+  transition: transform .5s var(--ease), background-color .4s, color .4s, box-shadow .4s;
+}
+.nav::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(6, 26, 74, .32), transparent); opacity: 1; transition: opacity .4s; pointer-events: none; }
+.nav.is-solid { background: rgba(247, 249, 253, .82); color: var(--ink); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 rgba(11, 29, 72, .08); }
+.nav.is-solid::before { opacity: 0; }
+.nav.is-hidden { transform: translateY(-100%); }
+.nav__brand { position: relative; display: flex; align-items: center; gap: 12px; }
+.nav__brand img { width: 46px; height: auto; transition: transform .5s var(--ease); }
+.nav__brand:hover img { transform: rotate(-8deg) scale(1.08); }
+.nav__brand-text { display: grid; line-height: 1.15; }
+.nav__brand-text b { font-family: var(--f-display); font-style: italic; font-weight: 900; font-stretch: 112%; font-size: 15px; letter-spacing: .02em; }
+.nav__brand-text small { font-size: 11px; letter-spacing: .24em; opacity: .8; }
+.nav__links ul { position: relative; display: flex; gap: clamp(16px, 2.4vw, 40px); }
+.nav__links a { position: relative; display: flex; align-items: baseline; gap: 6px; font-weight: 700; font-size: 15px; letter-spacing: .08em; padding: 8px 0; }
+.nav__links i { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: 11px; opacity: .6; }
+.nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 3px; background: var(--sun); transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); border-radius: 2px; }
+.nav__links a:hover::after, .nav__links a.is-active::after { transform: scaleX(1); transform-origin: left; }
+.nav__toggle { display: none; position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--sun); color: var(--ink); }
+.nav__toggle span { position: absolute; left: 14px; right: 14px; height: 2.5px; background: currentColor; border-radius: 2px; transition: transform .45s var(--ease), top .45s var(--ease); }
+.nav__toggle span:first-child { top: 19px; }
+.nav__toggle span:last-child { top: 27px; }
+.nav__toggle[aria-expanded="true"] span:first-child { top: 23px; transform: rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span:last-child { top: 23px; transform: rotate(-45deg); }
+
+.menu {
+  position: fixed; inset: 0; z-index: 90; background: var(--sky-600); color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: calc(var(--nav-h) + 24px) var(--pad) calc(28px + env(safe-area-inset-bottom));
+  clip-path: circle(0 at calc(100% - var(--pad) - 24px) calc(var(--nav-h) / 2));
+  transition: clip-path .7s var(--ease-io);
+  background-image: linear-gradient(-35deg, transparent 47%, rgba(255, 255, 255, .12) 47.3%, transparent 48%), linear-gradient(-35deg, transparent 60%, rgba(255, 255, 255, .08) 60.2%, transparent 60.8%);
+}
+.menu[hidden] { display: flex; visibility: hidden; }
+.menu.is-open { clip-path: circle(150% at calc(100% - var(--pad) - 24px) calc(var(--nav-h) / 2)); visibility: visible; }
+.menu ol { display: grid; gap: 4px; }
+.menu li a { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .2); }
+.menu li i { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: 14px; color: var(--sun); grid-row: span 2; }
+.menu li span { font-size: clamp(32px, 9vw, 52px); font-weight: 900; line-height: 1.2; letter-spacing: .04em; }
+.menu li small { font-family: var(--f-display); font-style: italic; font-weight: 700; font-stretch: 112%; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+.menu li { opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .6s var(--ease); }
+.menu.is-open li { opacity: 1; transform: none; }
+.menu.is-open li:nth-child(1) { transition-delay: .18s; }
+.menu.is-open li:nth-child(2) { transition-delay: .24s; }
+.menu.is-open li:nth-child(3) { transition-delay: .30s; }
+.menu.is-open li:nth-child(4) { transition-delay: .36s; }
+.menu__foot { display: flex; align-items: center; justify-content: space-between; font-family: var(--f-display); font-style: italic; font-weight: 900; font-stretch: 112%; font-size: 22px; }
+
+.socials { display: flex; gap: 10px; }
+.social { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid currentColor; transition: background-color .3s, color .3s, border-color .3s, transform .4s var(--ease); }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
+.social:hover { background: var(--sun); color: var(--ink); border-color: var(--sun); transform: translateY(-3px) rotate(-6deg); }
+
+/* ---------- Hero / KV ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; background: var(--sky-600); }
+.hero__pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.kv { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#1d6ae0, #5fb2ff); }
+/* 11-30 KV 多尺寸：照 Figma 2027-SVA「UI」頁 Section「resize」（31:1257）的 11 個 frame 排。
+   每個尺寸段給一個 Figma 畫框（--fw × --fh），主視覺舞台照這個比例 cover 滿版（橫式置中、直式貼底），各層位置＝舞台百分比；
+   碎石／衝撞線／前景的左右兩塊各自擺（同一張圖放兩次，外框＝Figma 圖框、超出裁掉）。
+   下面「KV 多尺寸：各尺寸數值」整段是從 Figma 量出來換算的，Figma 改了就整段重算，別手調單一數字。 */
+.hero {
+  --far: calc(var(--fw) / var(--fh));
+  --kvw: max(100vw, 100svh * var(--far)); --kvh: calc(var(--kvw) / var(--far)); --ku: calc(var(--kvw) / var(--fw));
+  --ox: calc((var(--kvw) - 100vw) / 2); --oy: calc((var(--kvh) - 100svh) / 2); --oyb: var(--oy);
+  --cu: calc(var(--ku) * var(--cs));
+}
+.kv__stage {
+  position: absolute; left: 50%; top: 50%;
+  width: max(100%, 100svh * var(--far));
+  aspect-ratio: var(--fw) / var(--fh);
+  transform: translate(-50%, -50%);
+}
+.kv__l { position: absolute; left: var(--lx, 0%); top: var(--ly, 0%); width: var(--lw, 100%); height: var(--lh, 100%); }
+.kv__m, .kv__m picture, .kv__m img { width: 100%; height: 100%; }
+.kv__m img { object-fit: fill; user-select: none; -webkit-user-drag: none; }
+/* 分塊：外框＝Figma 圖框（超出裁掉），裡面整張圖照 Figma 對位 */
+.kv__pt { position: absolute; overflow: hidden; left: var(--x); top: var(--y); width: var(--w); height: var(--h); }
+.kv__m .kv__pt img, .kv__cw .kv__p img { position: absolute; max-width: none; left: var(--ix); top: var(--iy); width: var(--iw); height: var(--ih); }
+/* 雲：.kv__cw＝Figma 畫框，兩張雲圖（cloud-1／cloud-2）照 Figma 位置、翻轉、旋轉擺（matrix），外框＝Figma 圖框；手機只有 4 朵 */
+/* 11-30 使用者：雲不要裁切線 → 不照 Figma 圖框裁，整張雲圖（柔邊已做在圖裡）照 Figma 對位露出 */
+.kv__cw { position: relative; width: 100%; height: 100%; }
+.kv__cw .kv__p { position: absolute; display: block; overflow: visible; transform-origin: 0 0; left: var(--x); top: var(--y); width: var(--w); height: var(--h); transform: var(--t); }
+/* --m／--mi 已不再使用（雲遮罩動畫拿掉了），宣告留著無害 */
+@property --m { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@property --mi { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+/* 開場會動的圖先升成獨立圖層，免得動畫第一格才臨時建圖層而頓一下 */
+/* 12-02 效能：原本這裡把約 20 層（多數接近全螢幕）都常駐獨立圖層，超過瀏覽器的記憶體額度（Zen／Firefox 會整個放棄加速）。
+   改成只在動的時候才升圖層：開場期間由 main.js 加、播完拿掉；往下捲時 .hero.kv-moving 才加 */
+.hero.kv-moving:not(.kv-off) .kv__l { will-change: transform; }
+.js .loader { will-change: transform; }
+/* 山水：直式 Figma 圖框上緣比合成圖低，用 --clip 裁掉上緣 */
+.kv__land img { clip-path: inset(var(--clip, 0%) 0 0 0); }
+/* Liner：Figma 山水上面那層藍色漸層（海面往下漸變成實色） */
+.kv__liner { position: absolute; display: none; pointer-events: none; }
+/* 衝撞線圖是黑底，用濾色疊（同 Figma 的 screen 混合） */
+/* 12-02 效能：改用透明版 h-lines-a*.webp（白線＋透明度，跟黑底濾色算出來一樣），不再需要 mix-blend-mode */
+/* 旗子：外框跟前景一樣（往下捲時一起走），旗桿、旗面照 Figma 旗子位置擺；旗子在房子後面、不跟滑鼠動（使用者指定） */
+.kv__fw { position: relative; width: 100%; height: 100%; }
+.kv__fw picture { position: absolute; display: block; }
+.kv__cloth { position: absolute; transform-origin: 100% 40%; }
+.kv__cloth i { will-change: transform; position: absolute; top: 0; height: 100%; background-repeat: no-repeat; background-image: url(../img/kv/h-flag-cloth2.webp); }
+.kv__glow {
+  position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 246, 210, .9), rgba(255, 214, 120, .35) 35%, transparent 70%);
+  mix-blend-mode: screen; pointer-events: none; animation: sun 5s ease-in-out infinite;
+}
+/* 12-02 效能：主視覺捲出畫面就停止太陽呼吸動畫（main.js 加 .kv-off） */
+.hero.kv-off .kv__glow { animation-play-state: paused; }
+@keyframes sun { 0%, 100% { opacity: .65; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } }
+/* 直式：主視覺貼底（開場 intro() 也是照這個假設） */
+@media (max-aspect-ratio: 1/1) {
+  .kv__stage { top: auto; bottom: 0; transform: translateX(-50%); }
+  .hero { --oy: calc(var(--kvh) - 100svh); --oyb: 0px; }
+}
+/* 直式平板（Figma 768x1024、884x1183）圖層順序：碎石在山水下面 */
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 13/20) {
+  .kv__rock { z-index: 1; }
+  .kv__land, .kv__lines, .kv__logo, .kv__flag, .kv__front, .kv__glow { z-index: 2; }
+}
+
+/* 日期、標題、獎項：位置與字級照 Figma 各尺寸（--ku＝主視覺 1 個設計稿像素，主視覺怎麼縮放就跟著等比縮放；--ox／--oy＝cover 裁掉的量）
+   --date-floor：日期離頂端的最小距離。照 Figma 是 0（會跟導覽列重疊）；要避開導覽列改成 calc(var(--nav-h) + 4px) */
+.hero__ui {
+  position: absolute; inset: 0; z-index: 5; color: #fff; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between;
+  padding: max(16px, var(--date-floor, 0px), calc(var(--ku) * var(--dy) - var(--oy))) max(16px, calc(var(--ku) * var(--dx) - var(--ox))) calc(max(12px, calc(var(--ku) * var(--ccb) - var(--oyb))) + env(safe-area-inset-bottom));
+}
+.hero__ui a, .hero__ui button { pointer-events: auto; }
+.hero__date { text-shadow: 0 2px 24px rgba(6, 26, 74, .28); }
+.hero__num { display: flex; font-family: "Montserrat", var(--f-display); font-weight: 800; font-stretch: normal; font-size: max(32px, var(--ku) * var(--dfs)); line-height: 1; letter-spacing: -.02em; color: #f8f2ed; }
+.hero__num span { display: inline-block; }
+.hero__title { margin-top: calc(var(--ku) * var(--tg)); font-weight: 500; font-size: max(11px, var(--ku) * var(--tfs)); letter-spacing: .669em; line-height: 1; color: #fffcfa; }
+/* 底部獎項：比例照 Figma 2027-SVA subtitle（1927 稿的數字），--cu＝--ku × 該尺寸的字級倍率；--ccx＝Figma 獎項中心離畫面中心的距離 */
+.hero__cats { position: relative; left: calc(var(--ku) * var(--ccx)); display: flex; justify-content: center; align-items: flex-end; text-align: center; gap: 0; text-shadow: 0 calc(var(--cu) * 4.358) calc(var(--cu) * 2.179) #0085e6; }
+.hero__cats li { position: relative; display: grid; justify-items: center; gap: calc(var(--cu) * 6.537); padding-inline: calc(var(--cu) * 41.24); }
+.hero__cats li + li::before { content: ""; position: absolute; left: 0; top: 12%; height: 76%; width: 1.5px; background: #fff; transform: skewX(-26.5deg); }
+.hero__cats b { font-weight: 500; font-size: max(11px, var(--cu) * 23.066); letter-spacing: .31em; line-height: 1.2; }
+.hero__cats small { font-size: max(8px, var(--cu) * 13.626); letter-spacing: .1em; line-height: 1.1; }
+/* 頭尾不留外距、抵掉字尾多出的字距，總寬才對得上 Figma */
+.hero__cats li:first-child { padding-left: 0; }
+.hero__cats li:last-child { padding-right: 0; }
+.hero__cats b { margin-right: -.31em; }
+.hero__cats small { margin-right: -.1em; }
+/* 11-30 使用者：獎項字不准斷行 → 中英都不換行、每項不被壓縮 */
+.hero__cats li { flex: none; }
+.hero__cats b, .hero__cats small { white-space: nowrap; }
+/* 手機（Figma 393x852／430x932／375x667）：獎項兩欄兩列，列距 --crg */
+@media (max-aspect-ratio: 13/20) {
+  .hero__cats { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: end; row-gap: calc(var(--ku) * var(--crg, 14)); }
+  .hero__cats li:nth-child(odd) { padding-left: 0; padding-right: calc(var(--cu) * 41.24); }
+  .hero__cats li:nth-child(even) { padding-left: calc(var(--cu) * 41.24); padding-right: 0; }
+  .hero__cats li:nth-child(3)::before { display: none; }
+}
+
+/* ---------- KV 多尺寸：各尺寸數值（從 Figma resize 31:1257 換算產生） ----------
+   斷點：橫式 16:9（≥17/10）寬 ≥1729 → 1920x1080、1451～1728 → 1536x864、≤1450 → 1366x768；
+         橫式 16:10（29/20～17/10）寬 ≥1684 → 1927x1183（基準）、以下 → 1440x900；橫式 4:3（1～29/20）→ 1024x768；
+         直式平板（13/20～1/1）寬 ≥826 → 884x1183、以下 → 768x1024；手機 51/100～13/20 → 375x667；更細長 寬 ≥412 → 430x932、以下 → 393x852。
+   同一段內是等比縮放（cover），跨段才換排法。各段只寫跟基準不同的值。 */
+/* 基準＝Figma resize「1927x1183」（其他橫式落在 16:10 且寬 ≥1684 也用這套） */
+.kv__sky{--lx:0%;--ly:0%;--lw:100%;--lh:100%}
+.kv__glow{left:89.64%;top:7.03%;width:34%}
+.kv__land{--lx:0%;--ly:70.657%;--lw:100%;--lh:29.343%;--clip:0%}
+.kv__liner{display:block;left:0%;top:-4.572%;width:100%;height:108.894%;background:linear-gradient(rgba(0,141,243,0) 44.71%,rgba(0,133,230,0.421) 65.19%,rgba(0,141,243,1) 87.2%);opacity:1}
+.kv__lines{--lx:6.063%;--ly:3.133%;--lw:95.379%;--lh:91.71%}
+.kv__lines .kv__pt1{--x:0%;--y:9.821%;--w:37.422%;--h:90.179%;--ix:-16.986%;--iy:-14.679%;--iw:280.17%;--ih:120.913%}
+.kv__lines .kv__pt2{--x:45.981%;--y:0%;--w:54.019%;--h:99.374%;--ix:-96.889%;--iy:-3.438%;--iw:194.091%;--ih:109.726%}
+.kv__rock{--lx:3.346%;--ly:6.409%;--lw:89.61%;--lh:72.625%}
+.kv__rock .kv__pt1{--x:0%;--y:21.43%;--w:38.967%;--h:78.57%;--ix:11.681%;--iy:-22.198%;--iw:244.895%;--ih:118.509%}
+.kv__rock .kv__pt2{--x:67.1%;--y:0%;--w:32.9%;--h:69.806%;--ix:-190.117%;--iy:5.714%;--iw:290.054%;--ih:133.389%}
+.kv__front{--lx:0%;--ly:72.274%;--lw:100%;--lh:27.726%}
+.kv__front .kv__pt1{--x:0%;--y:0%;--w:32.486%;--h:100%;--ix:0%;--iy:9.738%;--iw:307.827%;--ih:90.262%}
+.kv__front .kv__pt2{--x:79.709%;--y:22.561%;--w:20.291%;--h:77.375%;--ix:-392.839%;--iy:-16.572%;--iw:492.839%;--ih:116.654%}
+.kv__logo{--lx:29.788%;--ly:6.679%;--lw:45.1%;--lh:71.941%}
+.kv__flag{--lx:0%;--ly:72.274%;--lw:100%;--lh:27.726%}
+.kv__fw picture{left:9.56%;top:12.602%;width:0.578%;height:46.415%}
+.kv__cloth{left:4.623%;top:16.179%;width:4.938%;height:24.216%}
+.kv__cw .kv__p1{display:block;--x:54.103%;--y:-18.739%;--w:33.353%;--h:111.182%;--t:matrix(-0.98871,-0.14986,-0.14986,0.98871,0,0);--ix:-56.857%;--iy:31.92%;--iw:156.816%;--ih:65.089%}
+.kv__cw .kv__p2{display:block;--x:-7.836%;--y:4.396%;--w:53.269%;--h:108.711%;--t:matrix(1,0,0,1,0,0);--ix:-0.005%;--iy:12.813%;--iw:100.023%;--ih:71.407%}
+.kv__cw .kv__p3{display:block;--x:95.338%;--y:15.93%;--w:42.195%;--h:54.226%;--t:matrix(-0.98586,-0.16757,-0.16756,0.98586,0,0);--ix:-0.005%;--iy:20.349%;--iw:100.023%;--ih:113.399%}
+.kv__cw .kv__p4{display:block;--x:51.687%;--y:-23.331%;--w:50.43%;--h:122.739%;--t:matrix(1,0,0,1,0,0);--ix:0%;--iy:28.271%;--iw:99.973%;--ih:57.647%}
+.kv__cw .kv__p5{display:block;--x:57.914%;--y:20.118%;--w:50.43%;--h:122.739%;--t:matrix(1,0,0,1,0,0);--ix:0%;--iy:28.271%;--iw:99.973%;--ih:57.647%}
+.hero{--fw:1927;--fh:1183;--dx:52;--dy:48;--dfs:78.35;--tg:9.54;--tfs:21.01;--cs:1;--ccx:3.34;--ccb:61.46}
+/* Figma resize「1920x1080」 */
+@media (min-aspect-ratio: 17/10) and (min-width: 1729px) {
+.kv__sky{--lh:109.139%}
+.kv__glow{top:7.672%}
+.kv__land{--lx:-0.026%;--ly:67.962%;--lw:100.026%;--lh:32.025%}
+.kv__liner{left:0.052%;top:-4.283%;width:99.974%}
+.kv__lines{--lx:7.278%;--ly:-0.46%;--lw:92.797%;--lh:98.557%}
+.kv__lines .kv__pt1{--y:10.895%;--h:89.105%}
+.kv__lines .kv__pt2{--h:98.19%}
+.kv__rock{--lx:3.372%;--ly:2.472%;--lh:79.262%}
+.kv__front{--lx:0.026%;--ly:70.097%;--lw:99.948%;--lh:30.26%}
+.kv__front .kv__pt1{--w:32.503%}
+.kv__front .kv__pt2{--x:79.699%;--w:20.301%}
+.kv__logo{--lx:30.538%;--ly:5.283%;--lw:43.547%;--lh:75.812%}
+.kv__flag{--lx:0.026%;--ly:70.097%;--lw:99.948%;--lh:30.26%}
+.kv__fw picture{left:9.565%;top:11.684%}
+.kv__cloth{left:4.625%;top:15.261%;width:4.941%}
+.kv__cw .kv__p1{--x:54.129%;--y:-21.933%;--h:121.343%}
+.kv__cw .kv__p2{--x:-7.81%;--y:3.316%;--h:118.647%}
+.kv__cw .kv__p3{--x:95.364%;--y:15.905%;--h:59.182%}
+.kv__cw .kv__p4{--x:51.713%;--y:-26.944%;--h:133.956%}
+.kv__cw .kv__p5{--x:57.94%;--y:20.475%;--h:133.956%}
+.hero{--fw:1920;--fh:1080;--dx:52.31;--dy:50;--dfs:78.06;--tg:9.5;--tfs:20.94;--cs:0.9964;--ccx:3.83;--ccb:64.21}
+}
+/* Figma resize「1536x864」 */
+@media (min-aspect-ratio: 17/10) and (min-width: 1451px) and (max-width: 1728.98px) {
+.kv__sky{--ly:-1.757%;--lh:109.139%}
+.kv__glow{top:5.915%}
+.kv__land{--ly:70.172%;--lh:28.827%}
+.kv__liner{left:-0.024%;top:-39.712%;width:100.049%;height:159.9%}
+.kv__lines{--lx:10.456%;--ly:3.909%;--lw:85.841%;--lh:90.083%}
+.kv__rock{--lx:8.012%;--ly:7.127%;--lw:80.649%;--lh:71.336%}
+.kv__front{--lx:-0.024%;--ly:72.766%;--lw:100.073%;--lh:27.307%}
+.kv__front .kv__pt1{--w:29.216%;--h:99.735%}
+.kv__front .kv__pt2{--x:81.752%;--y:22.83%;--w:18.248%;--h:77.17%}
+.kv__logo{--lx:31.809%;--ly:7.392%;--lw:40.59%;--lh:70.664%}
+.kv__flag{--lx:-0.024%;--ly:72.766%;--lw:100.073%;--lh:27.307%}
+.kv__fw picture{left:7.961%;top:10.639%;width:0.52%;height:46.292%}
+.kv__cloth{left:3.521%;top:14.207%;width:4.441%;height:24.152%}
+.kv__cw .kv__p1{--x:48.302%;--y:-17.575%;--w:30.017%;--h:109.208%}
+.kv__cw .kv__p2{--x:-7.443%;--y:5.149%;--w:47.942%;--h:106.782%}
+.kv__cw .kv__p3{--x:90.805%;--y:16.479%;--w:37.976%;--h:53.263%}
+.kv__cw .kv__p4{--x:55.913%;--y:-22.085%;--w:45.388%;--h:120.559%}
+.kv__cw .kv__p5{--x:57.122%;--y:20.593%;--w:45.388%;--h:120.559%}
+.hero{--fw:1536;--fh:864;--dx:51.38;--dy:41.62;--dfs:56.2;--tg:6.84;--tfs:15.07;--cs:0.7174;--ccx:2.4;--ccb:51.39}
+}
+/* Figma resize「1366x768」 */
+@media (min-aspect-ratio: 17/10) and (max-width: 1450.98px) {
+.kv__sky{--ly:-1.761%;--lh:109.192%}
+.kv__glow{top:5.915%}
+.kv__land{--ly:70.172%;--lh:28.827%}
+.kv__liner{top:-39.712%;height:159.9%}
+.kv__lines{--lx:10.476%;--ly:3.909%;--lw:85.799%;--lh:90.083%}
+.kv__rock{--lx:8.032%;--ly:7.127%;--lw:80.61%;--lh:71.336%}
+.kv__front{--ly:72.889%;--lw:100.024%;--lh:27.234%}
+.kv__front .kv__pt1{--w:29.216%}
+.kv__front .kv__pt2{--x:81.752%;--y:22.439%;--w:18.248%}
+.kv__logo{--lx:31.818%;--ly:7.392%;--lw:40.57%;--lh:70.664%}
+.kv__flag{--ly:72.889%;--lw:100.024%;--lh:27.234%}
+.kv__fw picture{left:7.961%;top:10.216%;width:0.52%}
+.kv__cloth{left:3.521%;top:13.793%;width:4.441%}
+.kv__cw .kv__p1{--x:48.303%;--y:-17.575%;--w:30.003%;--h:109.208%}
+.kv__cw .kv__p2{--x:-7.415%;--y:5.149%;--w:47.919%;--h:106.782%}
+.kv__cw .kv__p3{--x:90.785%;--y:16.479%;--w:37.958%;--h:53.263%}
+.kv__cw .kv__p4{--x:55.91%;--y:-22.085%;--w:45.366%;--h:120.559%}
+.kv__cw .kv__p5{--x:57.118%;--y:20.593%;--w:45.366%;--h:120.559%}
+.hero{--fw:1366;--fh:768;--dx:46;--dy:37;--dfs:49.96;--tg:6.08;--tfs:13.4;--cs:0.6377;--ccx:2.13;--ccb:46.68}
+}
+/* Figma resize「1440x900」 */
+@media (min-aspect-ratio: 29/20) and (max-aspect-ratio: 1699/1000) and (max-width: 1683.98px) {
+.kv__sky{--lx:-1.622%;--lw:101.81%}
+.kv__glow{width:34.615%}
+.kv__land{--ly:70.235%;--lh:28.822%}
+.kv__liner{top:-39.751%;height:159.599%}
+.kv__lines{--ly:3.909%;--lh:90.083%}
+.kv__rock{--ly:7.127%;--lh:71.336%}
+.kv__front{--ly:72.889%;--lh:27.234%}
+.kv__front .kv__pt2{--y:22.439%}
+.kv__logo{--ly:7.392%;--lh:70.664%}
+.kv__flag{--ly:72.889%;--lh:27.234%}
+.kv__fw picture{top:10.171%}
+.kv__cloth{top:13.749%}
+.kv__cw .kv__p1{--y:-17.575%;--h:109.208%}
+.kv__cw .kv__p2{--y:5.149%;--h:106.782%}
+.kv__cw .kv__p3{--y:16.479%;--w:42.196%;--h:53.263%}
+.kv__cw .kv__p4{--y:-22.085%;--w:50.431%;--h:120.559%}
+.kv__cw .kv__p5{--x:57.913%;--y:20.593%;--w:50.431%;--h:120.559%}
+.hero{--fw:1440;--fh:900;--dx:38.86;--dy:43.36;--dfs:58.55;--tg:7.13;--tfs:15.7;--cs:0.7473;--ccx:2.5;--ccb:54.03}
+}
+/* Figma resize「1024x768」 */
+@media (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 29/20) {
+.kv__sky{--lx:-12.066%;--lw:122.172%}
+.kv__glow{left:97.449%;width:41.538%}
+.kv__land{--lx:-10%;--ly:70.235%;--lw:120%;--lh:28.822%}
+.kv__liner{top:-39.751%;height:159.599%}
+.kv__lines{--lx:-2.725%;--ly:3.909%;--lw:114.455%;--lh:90.083%}
+.kv__rock{--lx:-5.984%;--ly:7.127%;--lw:107.532%;--lh:71.336%}
+.kv__front{--lx:-4.395%;--ly:72.889%;--lw:105.306%;--lh:27.234%}
+.kv__front .kv__pt1{--w:37.019%}
+.kv__front .kv__pt2{--x:76.878%;--y:22.439%;--w:23.122%}
+.kv__logo{--lx:25.746%;--ly:7.392%;--lw:54.12%;--lh:70.664%}
+.kv__flag{--lx:-4.395%;--ly:72.889%;--lw:105.306%;--lh:27.234%}
+.kv__fw picture{left:11.2%;top:10.171%;width:0.659%}
+.kv__cloth{left:5.574%;top:13.749%;width:5.627%}
+.kv__cw .kv__p1{--x:52.139%;--y:-14.529%;--w:40.023%;--h:109.208%}
+.kv__cw .kv__p2{--x:-19.403%;--y:5.149%;--w:63.923%;--h:106.782%}
+.kv__cw .kv__p3{--x:104.406%;--y:16.479%;--w:50.635%;--h:53.263%}
+.kv__cw .kv__p4{--x:52.025%;--y:-22.085%;--w:60.517%;--h:120.559%}
+.kv__cw .kv__p5{--x:59.495%;--y:20.593%;--w:60.517%;--h:120.559%}
+.hero{--fw:1024;--fh:768;--dx:35;--dy:37;--dfs:49.96;--tg:6.08;--tfs:13.4;--cs:0.6377;--ccx:2.13;--ccb:46.68}
+}
+/* Figma resize「884x1183」 */
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 13/20) and (min-width: 826px) {
+.kv__sky{--lx:-70.869%;--lw:176.342%;--lh:80.896%}
+.kv__glow{left:87.204%;top:5.687%;width:59.956%}
+.kv__land{--lx:-19.422%;--ly:71.042%;--lw:138.017%;--lh:23.624%;--clip:3.783%}
+.kv__liner{left:14.072%;top:11.654%;width:72.455%;height:110.922%;background:linear-gradient(rgba(0,141,243,0) 21.61%,rgba(0,133,230,0.421) 46.77%,rgba(0,141,243,1) 73.82%)}
+.kv__lines{--lx:-27.941%;--ly:9.943%;--lw:173.84%;--lh:78.326%}
+.kv__lines .kv__pt1{--y:9.753%;--w:38.253%;--h:90.247%}
+.kv__lines .kv__pt2{--x:44.781%;--w:55.219%;--h:99.448%}
+.kv__rock{--lx:-32.127%;--ly:4.48%;--lw:166.525%;--lh:71.171%}
+.kv__rock .kv__pt1{--y:31.474%;--w:39.067%;--h:68.526%}
+.kv__rock .kv__pt2{--x:64.399%;--w:35.601%;--h:65.71%}
+.kv__front{--lx:-6.561%;--ly:84.34%;--lw:106.561%;--lh:15.66%}
+.kv__front .kv__pt1{--w:45.223%;--h:99.79%;--ix:11.325%;--iy:9.737%;--iw:253.735%;--ih:90.252%}
+.kv__front .kv__pt2{--x:76.645%;--y:23.349%;--w:23.355%;--h:76.651%}
+.kv__logo{--lx:15.446%;--ly:15.048%;--lw:77.931%;--lh:57.027%}
+.kv__flag{--lx:-6.561%;--ly:84.34%;--lw:106.561%;--lh:15.66%}
+.kv__fw picture{left:13.978%;top:8.217%;width:0.652%;height:45.305%}
+.kv__cloth{left:8.41%;top:11.708%;width:5.569%;height:23.637%}
+.kv__cw .kv__p1{--x:51.617%;--y:-9.525%;--w:62.14%;--h:95.026%}
+.kv__cw .kv__p2{--x:-51.697%;--y:0.711%;--w:103.26%;--h:96.672%}
+.kv__cw .kv__p3{--x:133.937%;--y:22.483%;--w:78.616%;--h:46.346%}
+.kv__cw .kv__p4{--x:52.61%;--y:-11.074%;--w:93.959%;--h:104.903%}
+.kv__cw .kv__p5{--x:64.209%;--y:26.062%;--w:93.959%;--h:104.903%}
+.hero{--fw:884;--dx:46;--dy:53;--dfs:69.77;--tg:8.49;--tfs:18.71;--cs:0.7334;--ccx:15.88;--ccb:101.4}
+}
+/* Figma resize「768x1024」 */
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 13/20) and (max-width: 825.98px) {
+.kv__sky{--lx:-70.489%;--lw:175.918%;--lh:80.998%}
+.kv__glow{left:87.204%;top:5.694%;width:59.812%}
+.kv__land{--lx:-8.127%;--ly:71.075%;--lw:126.363%;--lh:23.72%;--clip:3.783%}
+.kv__liner{left:6.431%;top:11.788%;width:79.137%;height:110.882%;background:linear-gradient(rgba(0,141,243,0) 21.61%,rgba(0,133,230,0.421) 46.77%,rgba(0,141,243,1) 73.82%)}
+.kv__lines{--lx:-27.941%;--ly:9.784%;--lw:173.84%;--lh:78.614%}
+.kv__lines .kv__pt1{--y:9.753%;--w:38.253%;--h:90.247%}
+.kv__lines .kv__pt2{--x:44.781%;--w:55.219%;--h:99.448%}
+.kv__rock{--lx:-32.127%;--ly:4.301%;--lw:166.525%;--lh:71.433%}
+.kv__rock .kv__pt1{--y:31.474%;--w:39.067%;--h:68.526%}
+.kv__rock .kv__pt2{--x:64.399%;--w:35.601%;--h:65.71%}
+.kv__front{--lx:-6.561%;--ly:84.455%;--lw:106.561%;--lh:15.717%}
+.kv__front .kv__pt1{--w:45.223%;--h:99.79%;--ix:11.325%;--iy:9.737%;--iw:253.735%;--ih:90.252%}
+.kv__front .kv__pt2{--x:76.645%;--y:23.35%;--w:23.355%;--h:76.65%}
+.kv__logo{--lx:15.446%;--ly:14.908%;--lw:77.931%;--lh:57.236%}
+.kv__flag{--lx:-6.561%;--ly:84.455%;--lw:106.561%;--lh:15.717%}
+.kv__fw picture{left:13.978%;top:8.217%;width:0.652%;height:45.305%}
+.kv__cloth{left:8.41%;top:11.708%;width:5.569%;height:23.637%}
+.kv__cw .kv__p1{--x:51.617%;--y:-9.755%;--w:62.14%;--h:95.376%}
+.kv__cw .kv__p2{--x:-51.697%;--y:0.519%;--w:103.26%;--h:97.028%}
+.kv__cw .kv__p3{--x:133.937%;--y:22.37%;--w:78.616%;--h:46.516%}
+.kv__cw .kv__p4{--x:52.61%;--y:-11.31%;--w:93.959%;--h:105.288%}
+.kv__cw .kv__p5{--x:64.209%;--y:25.963%;--w:93.959%;--h:105.288%}
+.hero{--fw:768;--fh:1024;--dx:39.96;--dy:44.05;--dfs:60.61;--tg:7.38;--tfs:16.26;--cs:0.6371;--ccx:13.8;--ccb:86.6}
+}
+/* Figma resize「375x667」 */
+@media (max-aspect-ratio: 13/20) and (min-aspect-ratio: 51/100) {
+.kv__sky{--lw:100.267%;--lh:171.29%}
+.kv__glow{left:87.402%;top:4.368%;width:60.16%}
+.kv__land{--lx:-17.174%;--ly:66.452%;--lw:133.585%;--lh:22.855%;--clip:3.783%}
+.kv__liner{left:12.856%;top:-23.113%;width:74.859%;height:171.869%;background:linear-gradient(rgba(0,141,243,0) 21.61%,rgba(0,133,230,0.421) 46.77%,rgba(0,141,243,1) 73.82%)}
+.kv__lines{--lx:-20.95%;--ly:24.049%;--lw:142.614%;--lh:50.893%}
+.kv__lines .kv__pt1{--y:0%;--w:44.621%;--h:100%}
+.kv__lines .kv__pt2{--x:46.869%;--y:0.183%;--w:53.131%;--h:90.899%}
+.kv__rock{--lx:-24.533%;--ly:16.73%;--lw:150.379%;--lh:59.724%}
+.kv__rock .kv__pt1{--y:44.787%;--w:38.878%;--h:55.213%}
+.kv__rock .kv__pt2{--x:64.571%;--w:35.429%;--h:52.945%}
+.kv__front{--lx:-6.933%;--ly:86.807%;--lw:106.898%;--lh:13.265%}
+.kv__front .kv__pt1{--w:50.859%;--ix:11.325%;--iy:9.737%;--iw:253.735%;--ih:90.252%}
+.kv__front .kv__pt2{--x:73.292%;--y:21.475%;--w:26.708%;--h:78.108%}
+.kv__logo{--lx:17.359%;--ly:23.826%;--lw:70.034%;--lh:38.558%}
+.kv__flag{--lx:-6.933%;--ly:86.807%;--lw:106.898%;--lh:13.265%}
+.kv__fw picture{left:17.105%;top:15.801%;width:0.656%;height:40.619%}
+.kv__cloth{left:11.502%;top:18.931%;width:5.603%;height:21.192%}
+.kv__cw .kv__p1{--x:69.997%;--y:6.994%;--w:75.89%;--h:54.139%;--ix:2.744%;--iw:97.23%}
+.kv__cw .kv__p2{--x:-19.2%;--y:30.585%;--w:74.667%;--h:52.474%}
+.kv__cw .kv__p3{--x:124.436%;--y:11.413%;--w:70.649%;--h:43.979%;--t:matrix(-1,0,0.00001,1,0,0);--iy:14.499%;--ih:80.801%}
+.kv__cw .kv__p4{--x:34.667%;--y:7.046%;--w:88%;--h:73.913%}
+.kv__cw .kv__p5{display:none}
+.hero{--fw:375;--fh:667;--dx:22;--dy:40;--dfs:42.38;--tg:5.16;--tfs:11.37;--cs:0.4936;--ccx:8.98;--ccb:55.57;--crg:9.45}
+}
+/* Figma resize「430x932」 */
+@media (max-aspect-ratio: 51/100) and (min-width: 412px) {
+.kv__sky{--ly:-0.085%;--lw:100.488%;--lh:140.875%}
+.kv__glow{left:87.595%;top:3.508%;width:60.293%}
+.kv__land{--lx:-8.915%;--ly:61.493%;--lw:116.856%;--lh:21.526%;--clip:3.783%}
+.kv__liner{left:7.629%;top:-5.191%;width:85.774%;height:200.623%;background:linear-gradient(rgba(0,141,243,0) 21.61%,rgba(0,133,230,0.421) 36.27%,rgba(0,141,243,1) 49.33%)}
+.kv__lines{--lx:-20.998%;--ly:26.997%;--lw:142.946%;--lh:41.861%}
+.kv__lines .kv__pt1{--y:0%;--w:44.621%;--h:100%}
+.kv__lines .kv__pt2{--x:46.869%;--y:0.183%;--w:53.131%;--h:90.899%}
+.kv__rock{--lx:-24.59%;--ly:20.977%;--lw:150.729%;--lh:49.125%}
+.kv__rock .kv__pt1{--y:44.787%;--w:38.878%;--h:55.213%}
+.kv__rock .kv__pt2{--x:64.571%;--w:35.429%;--h:52.945%}
+.kv__front{--lx:-4.277%;--ly:89.205%;--lw:104.474%;--lh:10.993%}
+.kv__front .kv__pt1{--w:52.16%;--h:99.25%;--ix:11.325%;--iy:9.737%;--iw:253.735%;--ih:90.252%}
+.kv__front .kv__pt2{--x:72.608%;--y:22.478%;--w:27.392%;--h:77.522%}
+.kv__logo{--lx:17.399%;--ly:26.814%;--lw:70.197%;--lh:31.715%}
+.kv__flag{--lx:-4.277%;--ly:89.205%;--lw:104.474%;--lh:10.993%}
+.kv__fw picture{left:18.628%;top:0.077%;width:0.974%;height:58.357%}
+.kv__cloth{left:10.311%;top:4.575%;width:8.319%;height:30.446%}
+.kv__cw .kv__p1{--x:70.16%;--y:12.968%;--w:76.067%;--h:44.531%;--ix:2.744%;--iw:97.23%}
+.kv__cw .kv__p2{--x:-19.245%;--y:32.323%;--w:74.755%;--h:43.211%}
+.kv__cw .kv__p3{--x:124.726%;--y:16.603%;--w:70.814%;--h:36.174%;--t:matrix(-1,0,0.00001,1,0,0);--iy:14.499%;--ih:80.801%}
+.kv__cw .kv__p4{--x:34.747%;--y:13.012%;--w:88.195%;--h:60.796%}
+.kv__cw .kv__p5{display:none}
+.hero{--fw:430;--fh:932;--dx:25.29;--dy:46.16;--dfs:48.49;--tg:5.9;--tfs:13;--cs:0.63;--ccx:0.24;--ccb:125.08;--crg:15.35}
+}
+/* Figma resize「393x852」 */
+@media (max-aspect-ratio: 51/100) and (max-width: 411.98px) {
+.kv__sky{--lw:100.254%;--lh:140.516%}
+.kv__glow{left:87.392%;top:3.583%;width:60.153%}
+.kv__land{--lx:-8.894%;--ly:61.443%;--lw:116.585%;--lh:21.471%;--clip:3.783%}
+.kv__liner{left:7.629%;top:-5.191%;width:85.774%;height:200.623%;background:linear-gradient(rgba(0,141,243,0) 21.61%,rgba(0,133,230,0.421) 36.27%,rgba(0,141,243,1) 49.33%)}
+.kv__lines{--lx:-20.95%;--ly:27.035%;--lw:142.614%;--lh:41.755%}
+.kv__lines .kv__pt1{--y:0%;--w:44.621%;--h:100%}
+.kv__lines .kv__pt2{--x:46.869%;--y:0.183%;--w:53.131%;--h:90.899%}
+.kv__rock{--lx:-24.533%;--ly:21.03%;--lw:150.379%;--lh:49%}
+.kv__rock .kv__pt1{--y:44.787%;--w:38.878%;--h:55.213%}
+.kv__rock .kv__pt2{--x:64.571%;--w:35.429%;--h:52.945%}
+.kv__front{--lx:-4.267%;--ly:89.085%;--lw:104.232%;--lh:10.965%}
+.kv__front .kv__pt1{--w:52.16%;--h:99.25%;--ix:11.325%;--iy:9.737%;--iw:253.735%;--ih:90.252%}
+.kv__front .kv__pt2{--x:72.608%;--y:22.478%;--w:27.392%;--h:77.522%}
+.kv__logo{--lx:17.359%;--ly:26.852%;--lw:70.034%;--lh:31.635%}
+.kv__flag{--lx:-4.267%;--ly:89.085%;--lw:104.232%;--lh:10.965%}
+.kv__fw picture{left:18.628%;top:0.077%;width:0.974%;height:58.357%}
+.kv__cloth{left:10.311%;top:4.574%;width:8.319%;height:30.446%}
+.kv__cw .kv__p1{--x:69.997%;--y:13.042%;--w:75.89%;--h:44.418%;--ix:2.744%;--iw:97.23%}
+.kv__cw .kv__p2{--x:-19.2%;--y:32.348%;--w:74.581%;--h:43.101%}
+.kv__cw .kv__p3{--x:124.436%;--y:16.668%;--w:70.649%;--h:36.082%;--t:matrix(-1,0,0.00001,1,0,0);--iy:14.499%;--ih:80.801%}
+.kv__cw .kv__p4{--x:34.667%;--y:13.085%;--w:87.99%;--h:60.641%}
+.kv__cw .kv__p5{display:none}
+.hero{--fw:393;--fh:852;--dx:23.06;--dy:43;--dfs:44.21;--tg:5.38;--tfs:11.86;--cs:0.5744;--ccx:0.03;--ccb:115.73;--crg:14}
+}
+.hero__scroll { position: absolute; right: var(--pad); bottom: calc(28px + env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 10px; font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; writing-mode: vertical-rl; }
+.hero__scroll i { display: block; width: 1.5px; height: 56px; background: rgba(255, 255, 255, .35); position: relative; overflow: hidden; }
+.hero__scroll i::after { content: ""; position: absolute; inset: 0; background: #fff; animation: drip 1.8s var(--ease-io) infinite; }
+@keyframes drip { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+
+@media (max-width: 900px) {
+  .hero__scroll { display: none; }
+}
+/* 11-30 拿掉：直式手機日期改照 Figma（在 Hero / KV 段） */
+
+/* ---------- Ticker ---------- */
+.ticker { position: relative; z-index: 6; background: var(--sun); color: var(--ink); overflow: hidden; transform: rotate(-2.2deg) scale(1.04); margin-block: -28px -10px; padding-block: 14px; box-shadow: 0 10px 40px rgba(6, 26, 74, .18); border-block: 1px solid var(--ink); /* 11-27 使用者要：上下邊加描邊，色＝跑馬燈字色；同日再要求變細 2px→1px */ }
+.ticker__track { display: flex; width: max-content; }
+.ticker__row { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); padding-right: clamp(18px, 2.4vw, 36px); white-space: nowrap; }
+.ticker span { font-family: var(--f-display); font-style: italic; font-weight: 900; font-stretch: 118%; font-size: clamp(22px, 3vw, 44px); line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; }
+.ticker span[lang] { font-family: var(--f-body); font-style: normal; letter-spacing: .12em; font-size: clamp(18px, 2.3vw, 34px); }
+.ticker__bars { width: clamp(30px, 3.2vw, 48px); fill: var(--sky-600); }
+.ticker__bars path { stroke: var(--sky-800); }
+
+/* ---------- About ---------- */
+.about { position: relative; color: #fff; padding-block: clamp(120px, 16vw, 240px) clamp(100px, 14vw, 220px); background: linear-gradient(180deg, var(--sky-600) 0%, var(--sky-700) 55%, var(--sky-800) 100%); overflow: hidden; }
+.about__sky { position: absolute; inset: -10% -20% auto; opacity: .28; pointer-events: none; mix-blend-mode: screen; }
+.about__sky img { width: 100%; filter: blur(2px) saturate(.6); }
+.about__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 120px); align-items: start; }
+.about__head { position: sticky; top: calc(var(--nav-h) + 6vh); }
+.about__title { display: grid; font-weight: 900; font-size: clamp(48px, 7.4vw, 132px); line-height: 1.08; letter-spacing: .01em; }
+.about__title span { display: block; }
+.about__title .hl { color: var(--sun); position: relative; width: max-content; }
+.about__title .hl::after { content: ""; position: absolute; left: -.06em; right: -.06em; bottom: .02em; height: .14em; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9)); transform: skewX(-30deg); opacity: .35; }
+.about__mark { width: clamp(90px, 9vw, 140px); margin-top: clamp(32px, 4vw, 56px); filter: drop-shadow(0 18px 30px rgba(6, 26, 74, .35)); }
+.about__poem { display: grid; gap: 2.2em; font-size: clamp(18px, 1.6vw, 24px); line-height: 2.05; font-weight: 500; letter-spacing: .06em; padding-top: clamp(0px, 6vw, 120px); }
+.about__poem .ln { display: block; }
+.js .about__poem .ln { opacity: .22; }
+
+/* ---------- Rule（橫向捲動） ---------- */
+.rule { position: relative; background: var(--cloud); color: var(--ink); overflow: hidden; }
+.rule__pin { position: relative; padding-block: clamp(100px, 12vw, 180px) clamp(60px, 8vw, 120px); }
+.rule__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 120px); align-items: end; margin-bottom: clamp(40px, 6vw, 80px); }
+.rule__intro .eyebrow { grid-column: 1 / -1; }
+.rule__lead { font-size: clamp(15px, 1.15vw, 18px); color: var(--ink-2); max-width: 36em; text-align: left; }
+.rule__lead b { color: var(--sky-700); font-weight: 700; }
+.rule__track { display: flex; gap: clamp(16px, 2vw, 28px); padding-inline: var(--pad); width: max-content; }
+.cat {
+  --c1: #2f8cff; --c2: #0e66dc;
+  position: relative; flex: none; width: clamp(300px, 38vw, 600px); aspect-ratio: 4 / 4.6;
+  border-radius: 28px; overflow: hidden; color: #fff; padding: clamp(26px, 2.6vw, 44px);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  /* 11-27 定案變體 1d：上下兩塊色斜線硬切（分界統一 52%），01～03 同一組藍、04 黃 */
+  background: linear-gradient(162deg, var(--c1) 0 52%, var(--c2) 52% 100%);
+  isolation: isolate;
+  border: 1px solid var(--ink); /* 11-26 加黑色細線；11-27 改深藍，使用者要細 → 1px */
+}
+.cat--4 { --c1: #fff07a; --c2: var(--sun); color: var(--ink); }
+.cat__lines { position: absolute; inset: -20%; z-index: -1; opacity: .55;
+  background: repeating-linear-gradient(-55deg, transparent 0 46px, rgba(255, 255, 255, .0) 46px 47px),
+    linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, .55) 30.4%, transparent 31.4%),
+    linear-gradient(125deg, transparent 38%, rgba(255, 255, 255, .35) 38.2%, transparent 38.8%),
+    linear-gradient(125deg, transparent 52%, rgba(255, 255, 255, .5) 52.3%, transparent 53.6%),
+    linear-gradient(125deg, transparent 57%, rgba(255, 255, 255, .25) 57.1%, transparent 57.5%),
+    linear-gradient(125deg, transparent 70%, rgba(255, 255, 255, .4) 70.2%, transparent 71%);
+  transition: transform 1.2s var(--ease);
+}
+.cat__lines { display: none; } /* 11-26 使用者要求先移除卡片白色斜線漸層 */
+.cat--4 .cat__lines { opacity: .8; }
+.cat:hover .cat__lines { transform: translate(6%, -6%); }
+.cat__no {
+  position: absolute; top: clamp(8px, 1vw, 20px); right: clamp(18px, 2vw, 34px);
+  font-family: var(--f-display); font-style: italic; font-weight: 900; font-stretch: 125%;
+  font-size: clamp(120px, 15vw, 250px); line-height: 1; letter-spacing: -.05em;
+  color: transparent; -webkit-text-stroke: 2.5px #fff;
+}
+.cat--4 .cat__no { -webkit-text-stroke-color: var(--ink); }
+.cat__zh { font-size: clamp(30px, 3.4vw, 56px); font-weight: 900; line-height: 1.15; letter-spacing: .06em; }
+.cat__en { font-family: var(--f-display); font-style: italic; font-weight: 800; font-stretch: 112%; font-size: clamp(13px, 1.05vw, 16px); letter-spacing: .08em; text-transform: uppercase; margin-top: .5em; opacity: .9; }
+.cat__desc { margin-top: 1.2em; padding-top: 1.2em; border-top: 1px solid currentColor; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.75; max-width: 26em; opacity: .95; }
+
+/* ---------- 11-27 定案：評選卡片改用「變體 4 英文版」（設計助理照 impeccable 出稿 → 使用者在 Figma 2027-SVA 19:173 調色調位置）----------
+   整張單色卡＋白色英文大字（深藍外框）＋右上驚訝線；字全深藍；原本的 1d 兩塊斜切與空心編號不再使用（規則留在上面，被這段蓋過）。
+   改前 CSS：分析/官網改前原版/main_評選卡片1d_改前_20261127.css；預覽頁：變體_評選卡片.html?variant=4 */
+.cat {
+  --fill: #79baff; --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='18 28 133 91'%3E%3Cg transform='rotate%2814 83 71%29' fill='%23ffe03d' stroke='%23303f63' stroke-width='4.4' stroke-linejoin='round' paint-order='stroke'%3E%3Cpath d='M46.1 47c.9.7 4.6 16.4 5.1 18.5l4.8 18.2c1.6 6.3 3.2 13.2 4.9 19.4-1.1.4-3.6 2-4.7 2.7-4.3 2.7-9.7 6-13.6 9.2-1.1-2.2-2.1-4.5-3.2-6.7-1.2-2.8-3.2-6.5-4.5-9.4l-9.3-19.2-5.9-12.3c-.9-1.9-1.8-4-2.8-5.8 1.9-.8 4.3-2.1 6.2-3.1l10.7-5.5c4-2.1 8.4-4 12.3-6Z'/%3E%3Cpath d='M70 103.5 77.5 31.5 114.5 28 92 101Z'/%3E%3Cpath d='M128.2 54c1.7 1.5 5.2 3.7 7.2 5.1 4.9 3.5 9.1 6.6 13.6 10.5-2.5 3.6-5.8 7.4-8.5 10.9-6 7.8-12 16-18.2 23.7-.9 1.1-1.9 2.7-2.7 3.8-5.3-3.4-8.6-4.8-14.6-7 1-1.4 2.5-5 3.3-6.8l5.8-12.4c4.3-9.2 9.4-18.7 14.1-27.8Z'/%3E%3C/g%3E%3C/svg%3E"); --ease-x: cubic-bezier(.16, 1, .3, 1);
+  container-type: inline-size;
+  background: var(--fill); color: var(--ink); border-radius: 24px;
+  transition: transform .7s var(--ease-x), box-shadow .7s var(--ease-x);
+}
+.cat--2 { --fill: #4ea4ff; }
+.cat--3 { --fill: #1486ff; }
+.cat--4 { --fill: #ffe457; --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='18 28 133 91'%3E%3Cg transform='rotate%2814 83 71%29' fill='%231486FF' stroke='%23303f63' stroke-width='4.4' stroke-linejoin='round' paint-order='stroke'%3E%3Cpath d='M46.1 47c.9.7 4.6 16.4 5.1 18.5l4.8 18.2c1.6 6.3 3.2 13.2 4.9 19.4-1.1.4-3.6 2-4.7 2.7-4.3 2.7-9.7 6-13.6 9.2-1.1-2.2-2.1-4.5-3.2-6.7-1.2-2.8-3.2-6.5-4.5-9.4l-9.3-19.2-5.9-12.3c-.9-1.9-1.8-4-2.8-5.8 1.9-.8 4.3-2.1 6.2-3.1l10.7-5.5c4-2.1 8.4-4 12.3-6Z'/%3E%3Cpath d='M70 103.5 77.5 31.5 114.5 28 92 101Z'/%3E%3Cpath d='M128.2 54c1.7 1.5 5.2 3.7 7.2 5.1 4.9 3.5 9.1 6.6 13.6 10.5-2.5 3.6-5.8 7.4-8.5 10.9-6 7.8-12 16-18.2 23.7-.9 1.1-1.9 2.7-2.7 3.8-5.3-3.4-8.6-4.8-14.6-7 1-1.4 2.5-5 3.3-6.8l5.8-12.4c4.3-9.2 9.4-18.7 14.1-27.8Z'/%3E%3C/g%3E%3C/svg%3E"); }
+.cat__no { display: none; }
+/* 英文大字：裝飾用（「/ ""」讓螢幕閱讀器略過）；字級照 Figma 68.8px／卡寬 523px＝13.15cqi；驚訝線放字的右上、順時針轉 14° */
+.cat::before {
+  content: "SONGS"; content: "SONGS" / ""; position: absolute; z-index: -1;
+  left: calc(clamp(26px, 2.6vw, 44px) + 2px); top: calc(17.8% - .75em);
+  font-family: var(--f-display); font-style: italic; font-weight: 900; font-stretch: 125%;
+  font-size: 13.15cqi; line-height: .92; letter-spacing: -.03em; white-space: pre;
+  color: #fff; -webkit-text-stroke: 2.4px var(--ink); paint-order: stroke fill; /* 外框只露外側一半＝約 1.2px（11-27 使用者要細） */
+  padding: .75em .75em 0 0;
+  background: var(--mark) right top / 1.05em auto no-repeat;
+}
+.cat--2::before { content: "GENRES"; content: "GENRES" / ""; }
+.cat--3::before { content: "NEW\A ARTISTS"; content: "NEW\A ARTISTS" / ""; font-size: 10.6cqi; top: calc(17.8% - .09em); padding: .09em .88em 0 0; background-size: 1.3em auto; }
+.cat--4::before { content: "JURY"; content: "JURY" / ""; }
+.cat:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -18px rgba(11, 29, 72, .5); }
+.cat__en { opacity: 1; }
+.cat__desc { border-top: 1px solid var(--ink); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cat { transition: none; } .cat:hover { transform: none; } }
+
+@media (max-width: 900px) {
+  .rule__intro { grid-template-columns: 1fr; row-gap: 20px; }
+  .rule__track { flex-direction: column; width: auto; }
+  .cat { width: 100%; aspect-ratio: auto; min-height: 340px; }
+}
+
+/* ---------- Award ---------- */
+.award { position: relative; background: var(--paper); padding-block: clamp(100px, 12vw, 180px); }
+.sec-head { margin-bottom: clamp(32px, 4vw, 56px); }
+.sec-head--split { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; }
+.sec-head__note { max-width: 24em; font-size: 15px; opacity: .85; }
+
+.tabs { position: sticky; top: 12px; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, .8); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 40px rgba(11, 29, 72, .08), inset 0 0 0 1px rgba(11, 29, 72, .06); margin-bottom: clamp(36px, 4vw, 64px); transition: top .5s var(--ease); }
+.nav:not(.is-hidden) ~ main .tabs { top: calc(var(--nav-h) + 8px); }
+.tabs button { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; text-align: left; padding: 10px 20px; border-radius: 999px; transition: color .35s; min-height: 56px; }
+.tabs i { grid-row: span 2; font-family: var(--f-display); font-style: italic; font-weight: 900; font-size: 13px; color: var(--sky-600); transition: color .35s; }
+.tabs b { font-size: 16px; font-weight: 900; letter-spacing: .06em; line-height: 1.25; }
+.tabs small { font-family: var(--f-display); font-weight: 600; font-size: 11px; letter-spacing: .04em; opacity: .6; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tabs button[aria-selected="true"] { color: #fff; }
+.tabs button[aria-selected="true"] i { color: var(--sun); }
+.tabs button:not([aria-selected="true"]):hover { color: var(--sky-700); }
+.tabs__ink { position: absolute; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 999px; background: linear-gradient(120deg, var(--sky-600), var(--sky-800)); box-shadow: 0 6px 20px rgba(21, 86, 201, .35); transition: transform .6s var(--ease), width .6s var(--ease); }
+@media (max-width: 900px) {
+  .tabs { grid-template-columns: repeat(4, minmax(132px, 1fr)); overflow-x: auto; scrollbar-width: none; border-radius: 18px; margin-inline: calc(var(--pad) * -1); border-radius: 0; padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { padding: 8px 14px; min-height: 52px; }
+  .tabs__ink { display: none; }
+  .tabs button[aria-selected="true"] { background: linear-gradient(120deg, var(--sky-600), var(--sky-800)); }
+  .tabs b { font-size: 14px; }
+}
+
+.panel:focus-visible { outline-offset: 12px; }
+.panel__sub { display: flex; align-items: baseline; gap: 12px; font-size: clamp(22px, 2vw, 30px); font-weight: 900; letter-spacing: .06em; margin: 0 0 24px; }
+.panel__sub small { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--sky-600); }
+.panel__sub:not(:first-child) { margin-top: clamp(56px, 6vw, 88px); }
+
+/* 十大單曲 */
+.songs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 28px); }
+.song__a { position: relative; display: grid; gap: 4px; }
+.song__no { position: absolute; z-index: 2; top: -.42em; left: -.12em; font-family: var(--f-display); font-style: italic; font-weight: 900; font-stretch: 125%; font-size: clamp(44px, 4.4vw, 72px); line-height: 1; color: var(--sun); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; letter-spacing: -.04em; transition: transform .6s var(--ease); pointer-events: none; }
+.song__cover { position: relative; display: block; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: var(--sky-100); margin-bottom: 12px; box-shadow: 0 18px 40px -18px rgba(11, 29, 72, .45); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+.song__cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.song__play { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--sun); transform: scale(.4) rotate(-40deg); opacity: 0; transition: transform .5s var(--ease), opacity .3s; box-shadow: 0 8px 20px rgba(11, 29, 72, .3); }
+.song__play svg { width: 20px; fill: var(--ink); margin-left: 3px; }
+.song__title { font-size: clamp(16px, 1.2vw, 19px); font-weight: 900; line-height: 1.4; letter-spacing: .02em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.song__artist { font-size: 14px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) {
+  .song__a:hover .song__cover { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 0 30px 50px -20px rgba(11, 29, 72, .55); }
+  .song__a:hover .song__cover img { transform: scale(1.06); }
+  .song__a:hover .song__play { transform: none; opacity: 1; }
+  .song__a:hover .song__no { transform: translate(-4px, -10px) rotate(-6deg); }
+}
+
+/* 人物通用 */
+.person a { display: grid; justify-items: center; text-align: center; gap: 2px; }
+.person__img { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--sky-100); margin-bottom: 12px; box-shadow: 0 0 0 0 var(--sun); transition: box-shadow .5s var(--ease), transform .6s var(--ease); }
+.person__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.person__name { font-weight: 900; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.person__handle { font-family: var(--f-display); font-size: 13px; color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) {
+  .person a:hover .person__img { box-shadow: 0 0 0 6px var(--sun); transform: translateY(-6px); }
+  .person a:hover .person__img img { transform: scale(1.08); }
+}
+.artists { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(32px, 3.4vw, 56px) clamp(20px, 3vw, 48px); }
+
+/* 分類榜 */
+.genres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); }
+.genre { position: relative; background: #fff; border-radius: 24px; padding: clamp(20px, 2vw, 32px); box-shadow: 0 1px 0 rgba(11, 29, 72, .04), 0 20px 50px -30px rgba(11, 29, 72, .35); overflow: hidden; }
+.genre::before { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; background: linear-gradient(125deg, transparent 44%, var(--sky-100) 44.5%, var(--sky-100) 52%, transparent 52.5%, transparent 60%, var(--sky-100) 60.5%, var(--sky-100) 63%, transparent 63.5%); pointer-events: none; }
+.genre__head { position: relative; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1.5px solid var(--ink); }
+.genre__idx { font-family: var(--f-display); font-style: italic; font-weight: 900; font-size: 14px; color: var(--sky-600); }
+.genre__zh { font-size: clamp(24px, 2.1vw, 34px); font-weight: 900; letter-spacing: .06em; line-height: 1.2; }
+.genre__en { margin-left: auto; font-family: var(--f-display); font-style: italic; font-weight: 800; font-stretch: 112%; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.genre__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.genre__list .person:only-child { grid-column: 1 / -1; max-width: calc(50% - 10px); justify-self: center; }
+.person--sm .person__name { font-size: 15px; }
+
+/* 評審團推薦 */
+.jurys { display: grid; gap: clamp(16px, 1.8vw, 28px); }
+.jurys--song { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.jurys--artist { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.jury article { position: relative; height: 100%; display: flex; flex-direction: column; background: #fff; border-radius: 24px; padding: clamp(18px, 1.8vw, 28px); box-shadow: 0 20px 50px -30px rgba(11, 29, 72, .35); }
+.jury__head { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; }
+.jury__img { display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--sky-100); }
+.jury--artist .jury__img { border-radius: 50%; }
+.jury__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.jury__head:hover .jury__img img { transform: scale(1.08); }
+.jury__meta { display: grid; min-width: 0; }
+.jury__kind { justify-self: start; font-size: 11px; font-weight: 700; letter-spacing: .16em; background: var(--sun); color: var(--ink); padding: 1px 10px; border-radius: 999px; margin-bottom: 6px; }
+.jury__title { font-weight: 900; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.35; }
+.jury__by { font-size: 14px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jury__head:hover .jury__title { color: var(--sky-700); }
+.jury__text { position: relative; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(11, 29, 72, .12); font-size: 15px; line-height: 1.9; color: var(--ink-2); text-align: left; overflow: hidden; max-height: calc(1.9em * 5 + 18px); transition: max-height .7s var(--ease); }
+.jury__text::after { content: ""; position: absolute; inset: auto 0 0; height: 3.6em; background: linear-gradient(transparent, #fff); transition: opacity .4s; }
+.jury.is-open .jury__text::after { opacity: 0; }
+.jury__more { margin-top: auto; padding-top: 14px; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: .1em; color: var(--sky-700); min-height: 44px; }
+.jury__more i { position: relative; width: 22px; height: 22px; border-radius: 50%; background: var(--sky-100); transition: transform .5s var(--ease), background-color .3s; }
+.jury__more i::before, .jury__more i::after { content: ""; position: absolute; left: 6px; right: 6px; top: 10px; height: 2px; background: currentColor; border-radius: 1px; }
+.jury__more i::after { transform: rotate(90deg); transition: transform .5s var(--ease); }
+.jury.is-open .jury__more i::after { transform: rotate(0); }
+.jury__more:hover i { background: var(--sun); }
+
+.award__cta { display: flex; justify-content: center; margin-top: clamp(64px, 7vw, 110px); }
+.btn { position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 10px 26px 10px 10px; min-height: 64px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 900; font-size: 17px; letter-spacing: .12em; overflow: hidden; isolation: isolate; transition: transform .5s var(--ease); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sky-600); transform: translateX(-101%); transition: transform .6s var(--ease); }
+.btn:hover::before { transform: none; }
+.btn:hover { transform: translateY(-3px); }
+.btn__ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--sun); }
+.btn__ico svg { width: 18px; fill: var(--ink); margin-left: 3px; }
+.btn .ico { width: 20px; transition: transform .5s var(--ease); }
+.btn:hover .ico { transform: translate(3px, -3px); }
+
+/* ---------- Judges ---------- */
+.judges { position: relative; background: linear-gradient(180deg, var(--sky-700), var(--sky-600) 70%, #4aa0f6); color: #fff; padding-block: clamp(100px, 12vw, 180px) clamp(140px, 16vw, 260px); overflow: hidden; }
+.judges::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(125deg, transparent 62%, rgba(255, 255, 255, .08) 62.2%, transparent 64%), linear-gradient(125deg, transparent 70%, rgba(255, 255, 255, .06) 70.1%, transparent 71%); }
+.judge-grid { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 2.6vw, 44px) clamp(14px, 1.6vw, 24px); }
+.judge__btn { position: relative; display: grid; width: 100%; text-align: left; gap: 2px; }
+.judge__img { position: relative; display: block; aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: rgba(255, 255, 255, .12); margin-bottom: 12px; transition: transform .6s var(--ease), border-radius .6s var(--ease); }
+.judge__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), filter .6s; }
+.judge__name { font-weight: 900; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.4; padding-right: 36px; }
+.judge__role { justify-self: start; order: -1; position: absolute; top: 12px; left: 12px; z-index: 1; font-size: 12px; font-weight: 700; letter-spacing: .16em; background: var(--sun); color: var(--ink); padding: 2px 12px; border-radius: 999px; }
+.judge__plus { position: absolute; right: 0; bottom: 4px; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .7); transition: background-color .3s, transform .5s var(--ease), border-color .3s; }
+.judge__plus::before, .judge__plus::after { content: ""; position: absolute; left: 7px; right: 7px; top: 12px; height: 1.5px; background: #fff; }
+.judge__plus::after { transform: rotate(90deg); }
+@media (hover: hover) {
+  .judge__btn:hover .judge__img { transform: translateY(-6px); border-radius: 50%; }
+  .judge__btn:hover .judge__img img { transform: scale(1.06); }
+  .judge__btn:hover .judge__plus { background: var(--sun); border-color: var(--sun); transform: rotate(90deg); }
+  .judge__btn:hover .judge__plus::before, .judge__btn:hover .judge__plus::after { background: var(--ink); }
+}
+
+/* Modal */
+.modal { padding: 0; border: 0; background: transparent; max-width: min(920px, calc(100vw - 32px)); width: 100%; max-height: calc(100svh - 32px); color: var(--ink); overflow: visible; }
+.modal::backdrop { background: rgba(6, 26, 74, .6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.modal[open] { animation: pop .55s var(--ease); }
+.modal[open]::backdrop { animation: fade .4s; }
+@keyframes pop { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+@keyframes fade { from { opacity: 0; } }
+.modal__card { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--cloud); border-radius: 28px; overflow: hidden; max-height: calc(100svh - 32px); }
+.modal__img { background: var(--sky-100); }
+.modal__img img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
+.modal__body { display: flex; flex-direction: column; padding: clamp(26px, 3.4vw, 52px); overflow: auto; }
+.modal__role { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--sky-700); min-height: 1em; }
+.modal__name { font-size: clamp(28px, 3vw, 44px); font-weight: 900; line-height: 1.2; margin: 6px 0 18px; }
+.modal__bio { font-size: 16px; line-height: 1.95; color: var(--ink-2); text-align: left; }
+.modal__nav { display: flex; align-items: center; gap: 16px; margin-top: auto; padding-top: 28px; font-family: var(--f-display); font-weight: 800; font-style: italic; }
+.modal__nav button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--ink); font-size: 18px; transition: background-color .3s, color .3s; }
+.modal__nav button:hover { background: var(--ink); color: #fff; }
+.modal__close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 48px; height: 48px; border-radius: 50%; background: var(--sun); }
+.modal__close span { position: absolute; left: 14px; right: 14px; top: 23px; height: 2px; background: var(--ink); transform: rotate(45deg); }
+.modal__close span + span { transform: rotate(-45deg); }
+@media (max-width: 700px) {
+  .modal__card { grid-template-columns: 1fr; overflow: auto; }
+  .modal__img img { aspect-ratio: 16 / 11; object-position: 50% 25%; }
+}
+
+/* ---------- Footer ---------- */
+.footer { position: relative; color: #fff; background: #4aa0f6; }
+.footer__land { position: relative; aspect-ratio: 8000 / 1441; margin-top: -1px; }
+.footer__land img { position: absolute; left: 0; width: 100%; height: auto; }
+.footer__l1 { bottom: 0; }
+.footer__l2 { bottom: -1%; width: 100%; }
+.footer__body { position: relative; background: linear-gradient(180deg, #0a7fe9, var(--sky-900) 45%); padding-block: clamp(56px, 6vw, 96px) calc(32px + env(safe-area-inset-bottom)); margin-top: -2px; }
+.footer__top { display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); padding-bottom: clamp(40px, 5vw, 72px); border-bottom: 1px solid rgba(255, 255, 255, .2); }
+.footer__logo img { width: clamp(80px, 8vw, 120px); transition: transform .6s var(--ease); }
+.footer__logo:hover img { transform: rotate(-10deg) scale(1.06); }
+.footer__big { font-family: var(--f-display); font-style: italic; font-weight: 900; font-stretch: 118%; font-size: clamp(30px, 5.4vw, 92px); line-height: 1; letter-spacing: -.02em; }
+.footer__big b { color: var(--sun); }
+.sponsors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(32px, 5vw, 80px); padding-block: clamp(40px, 5vw, 72px); }
+.sponsor__label { font-size: 13px; font-weight: 700; letter-spacing: .24em; opacity: .7; margin-bottom: 18px; }
+.sponsor__logos { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+.sponsor__logos img { height: 40px; width: auto; max-width: 160px; object-fit: contain; }
+.sponsor__logos .lg-logo-03 { height: 46px; }
+.footer__bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .2); font-size: 14px; }
+.footer__copy { opacity: .7; margin-right: auto; }
+@media (max-width: 700px) {
+  .footer__top { flex-direction: column; align-items: flex-start; }
+  .sponsors { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+  .sponsor__logos img { height: 34px; max-width: 130px; }
+}
+
+/* ---------- 進場 ---------- */
+.js .reveal { opacity: 0; transform: translateY(40px); }
+
+/* ---------- RWD ---------- */
+@media (max-width: 1200px) {
+  .songs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .judge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .jurys--artist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .genres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  :root { --nav-h: 68px; }
+  .nav__links, .nav__brand-text small { display: none; }
+  .nav__toggle { display: block; }
+  .about__grid { grid-template-columns: 1fr; }
+  .about__head { position: relative; top: 0; }
+  .about__poem { padding-top: 0; }
+  .about__mark { display: none; }
+  .songs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .artists { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .judge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jurys--song { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .songs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; }
+  .song__no { font-size: 44px; }
+  .song__cover { border-radius: 14px; }
+  .artists { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .genres { grid-template-columns: 1fr; }
+  .jurys--artist { grid-template-columns: 1fr; }
+  .judge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .judge__img { border-radius: 16px; }
+  .judge__role { top: 8px; left: 8px; font-size: 11px; padding: 1px 9px; }
+  .jury__head { grid-template-columns: 76px 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .about__poem .ln { opacity: 1; }
+}
+
+/* Rule 桌機：釘選後整區要塞進一個視窗 */
+@media (min-width: 901px) {
+  .rule__pin { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--nav-h) + 3vh) 5vh; }
+  .rule__intro { margin-bottom: clamp(24px, 4vh, 56px); }
+  .rule .h2 { font-size: clamp(40px, min(5.2vw, 8.4vh), 96px); white-space: nowrap; }
+  .cat { aspect-ratio: auto; height: clamp(340px, 52vh, 600px); width: clamp(320px, 36vw, 580px); }
+  .rule__track { padding-right: 12vw; }
+}
+
+/* 11-30 拿掉舊的「手機直式縮窄＋天空遮罩」：手機改照 Figma 393／430／375 排（Hero / KV 段） */
+@media (max-width: 900px) {
+  .tabs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: max-content; }
+  .tabs small { display: none; }
+  .tabs i { grid-row: auto; }
+  .tabs b { white-space: nowrap; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .rule__track { display: grid; grid-template-columns: 1fr 1fr; }
+  .cat { min-height: 380px; }
+}
+
+/* 11-30 拿掉「≤640 隱藏獎項英文」：Figma 手機版有英文 */
+
+/* 區塊交界：沿 KV 衝撞線方向斜切 */
+.rule { clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); margin-top: -5vw; z-index: 2; }
+.judges { clip-path: polygon(0 0, 100% 5vw, 100% 100%, 0 100%); margin-top: -5vw; z-index: 2; }
+.award { padding-bottom: calc(clamp(100px, 12vw, 180px) + 5vw); }
+
+/* 超寬螢幕（21:9）：裁切重心往下，保住 logo 頂端 */
+@media (min-aspect-ratio: 2/1) {
+  .kv__stage { transform: translate(-50%, -46%); }
+  .hero__num { font-size: clamp(40px, 4.6vw, 96px); }
+}
+@media (min-aspect-ratio: 11/5) { .hero__cats { display: none; } }
+
+/* 12-01 分頁式：得獎作品 award.html、評審介紹 judges.html 獨立成頁（body.page-sub） */
+.page-sub main > section:first-child { padding-top: calc(var(--nav-h) + clamp(56px, 7vw, 110px)); }
+.page-sub .judges { clip-path: none; margin-top: 0; }
+.page-sub .award { padding-bottom: clamp(100px, 12vw, 180px); }
+.nav__links a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+.menu a[aria-current="page"] { color: var(--sun); }
+
+/* 12-01 header 照第三屆官網：白色 SVA Logo（assets/img/logo-sva-2025.svg，第三屆官網 logo-SVA.svg）＋本站藍底；
+   首頁往下捲時 --nav-a 0→1（main.js nav()），藍底與 Logo 一起慢慢出現；子頁固定 1 */
+.nav, .nav.is-solid { background: rgb(21 86 201 / var(--nav-a, 1)); color: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 1px 0 rgb(255 255 255 / calc(var(--nav-a, 1) * .14)); transition: none; } /* 不要 transform 過場：會跟開場 GSAP 打架 */
+.nav::before, .nav.is-solid::before { opacity: calc(1 - var(--nav-a, 1)); }
+.nav__brand { opacity: var(--nav-a, 1); }
+.nav.is-bare .nav__brand { visibility: hidden; }
+.nav__brand .nav__logo { width: clamp(92px, 7.4vw, 116px); height: auto; }
+.nav__brand:hover .nav__logo { transform: none; opacity: .85; }
+
+/* 12-01 手機版 header 照 Figma 2026_SV-Awards「TopNavigation」（1360:1308，375×50）：
+   高 50、左右 20；左 Logo 50×20.26（assets/img/nav-head-m.svg，含中文小字）；右選單鈕 30×30、三條白線（寬約 21.9、粗 1.875、圓頭、y=7.5／15／22.5），打開變 X */
+.nav__toggle span:nth-child(2) { display: none; }
+@media (max-width: 900px) {
+  :root { --nav-h: 50px; }
+  .nav { padding-inline: 20px; }
+  .nav__brand .nav__logo { width: 50px; height: auto; }
+  .nav__toggle { width: 30px; height: 30px; border-radius: 0; background: none; color: #fff; }
+  .nav__toggle span { left: 4.0625px; right: 4.0625px; height: 1.875px; border-radius: 1px; }
+  .nav__toggle span:nth-child(1) { top: 6.5625px; }
+  .nav__toggle span:nth-child(2) { display: block; top: 14.0625px; transition: opacity .3s; }
+  .nav__toggle span:nth-child(3) { top: 21.5625px; }
+  .nav__toggle[aria-expanded="true"] span:nth-child(1), .nav__toggle[aria-expanded="true"] span:nth-child(3) { top: 14.0625px; }
+  .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+}
+
+/* 12-01 header 玻璃效果（使用者：顏色先維持＋加玻璃）：同一個藍 #1556c9 改半透明 .72＋背景模糊；首頁捲動時模糊也跟 --nav-a 一起慢慢出現 */
+/* 12-02 順暢度：原本模糊半徑跟著 --nav-a 變（捲動時每一格都要重建模糊，首頁主視覺一邊動一邊算很吃力）。
+   改成藍底＋模糊放在 ::after、半徑固定 18px，只用不透明度淡入（便宜）；捲到底的樣子跟原本一樣。改前：分析/官網改前原版/main_卡頓改前_20261202.css */
+.nav, .nav.is-solid {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / calc(var(--nav-a, 1) * .22)), 0 8px 24px rgb(6 26 74 / calc(var(--nav-a, 1) * .12));
+}
+.nav::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgb(21 86 201 / .88); /* 12-02 效能：使用者同意拿掉毛玻璃（Firefox 很慢）；沒有模糊後底圖較雜，藍底 .72→.88 補回可讀性 */
+  opacity: var(--nav-a, 1);
+}
+.nav.is-bare::after { visibility: hidden; } /* 首頁最頂端完全透明時不算模糊 */
+
+/* 12-02 header 選單 hover 定案＝變體 1「只變色」（使用者 12-02 選；2 驚訝線、3 黃膠囊已刪，
+   比較時的完整程式在 分析/官網改前原版/main_hover定案前_20261202.css／.js）。只作用桌機（>900px）。
+   白字 → 黃 #ffe03d，.22s；目前所在頁＝黃字常駐；拿掉原本的黃底線。
+   首頁頂端 header 透明時加一層深藍字影（跟 --nav-a 反向），使用者要淡一點：.45／.6 → .25／.3 */
+@media (min-width: 901px) {
+  .nav__links a::after { display: none; }
+  .nav__links a {
+    transition: color .22s cubic-bezier(.2, .8, .2, 1);
+    text-shadow: 0 1px 2px rgb(6 26 74 / calc((1 - var(--nav-a, 1)) * .12)), 0 1px 10px rgb(6 26 74 / calc((1 - var(--nav-a, 1)) * .12)); /* 12-02 再淡：.25／.3 → .12／.12 */
+  }
+  .nav__links a:hover, .nav__links a:focus-visible, .nav__links a[aria-current="page"] { color: var(--sun); }
+}
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) { .nav__links a { transition: color .2s linear; } }
+
+/* 12-01 評審區斜光（.judges::before）原本在評審區底邊被切齊，跟頁尾山水之間出現一條斷層（使用者回報）：
+   往下漸漸淡掉，到底邊前就完全消失 */
+.judges::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+/* 12-01 評審頁頁尾頂端＝湖面最底下一排的顏色（h-land-sm.webp 底邊實測 #008cf2），湖面跟頁尾接起來不留色差帶。
+   只改 .footer__body，不動 .footer 底色（見 CLAUDE.md〈刻意的〉）；原本頂端 #0a7fe9 */
+/* 12-01 第二輪（使用者：還有一點斷層）：①湖面最下緣疊一層同色淡入，蓋掉圖片邊緣與色彩管理造成的細微差 ②頁尾漸層多加幾個中間色，不要急轉深藍 */
+.page-judges .footer__land::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 18%; pointer-events: none; background: linear-gradient(to bottom, rgb(0 140 242 / 0), #008cf2); }
+.page-judges .footer__body { background: linear-gradient(180deg, #008cf2 0%, #0a6fd8 100%); } /* 12-01 底部再改亮：只比頂部深一點點（#0a6fd8，白字對比 4.9） */
+
+/* 12-01 使用者：頁尾贊助商 Logo 統一小一點（全部等比縮 8 成）。原本 高 40／max-width 160、lg-logo-03 高 46、手機 高 34／max-width 130 */
+.sponsor__logos img { height: 32px; max-width: 128px; }
+.sponsor__logos .lg-logo-03 { height: 37px; }
+@media (max-width: 700px) { .sponsor__logos img { height: 27px; max-width: 104px; } }
+
+/* 12-01 使用者：頁尾漸層頂部維持、底部亮一點。底色從 --sky-900 #0a2c78 改成 --sky-800 #0f3f9e（白字對比仍 >9）；
+   原本 linear-gradient(180deg, #0a7fe9, var(--sky-900) 45%)。評審頁另有一條（見上面 .page-judges） */
+.footer__body { background: linear-gradient(180deg, #0a7fe9, #0a6fd8 100%); } /* 12-01 第二次：底部只比頂部深一點點（#0a6fd8，白字對比 4.9）；上一版底部 --sky-800 */
+
+/* 12-01 使用者：關於區藍天漸層亮一點、用湖面色（#008cf2，同評審頁頁尾頂端）。
+   原本 linear-gradient(180deg, var(--sky-600) 0%, var(--sky-700) 55%, var(--sky-800) 100%) */
+.about { background: linear-gradient(180deg, #008cf2 0%, #0679df 50%, #0b60c4 100%); }
+
+/* 12-01 使用者：評選卡片外框維持 1px、顏色深藍 20%（試過 0.5px、50% 後再調淡）。原本 1px solid var(--ink) */
+.cat { border: 1px solid rgb(11 29 72 / .2); }
+
+/* 12-01 使用者：評選卡片圓角貼近 Apple 規格（apple-design skill）。
+   ①大小跟卡片寬走：Apple 大卡片（App Store Today 卡）圓角約卡寬 6%，本站卡寬約 340～540px → 22～32px（原本固定 24px）
+   ②連續曲率（squircle）：瀏覽器支援 corner-shape 時用；squircle 看起來比同數值的圓角方，所以數值放大 1.4 倍。不支援（例如 Firefox／Zen）就退回一般圓角 */
+.cat { border-radius: clamp(22px, 2.2vw, 32px); }
+@supports (corner-shape: squircle) {
+  .cat { border-radius: clamp(31px, 3.1vw, 45px); corner-shape: squircle; }
+}
+
+/* 12-01 使用者：社群圓形按鈕（頁尾＋手機選單）框線細一點。原本 1.5px */
+.social { border-width: 1px; }
+
+/* 12-01 卡片英文大字＋驚訝線加硬陰影，照官網 Figma 2027-SVA「List Item」19:266：
+   一份深藍 #0b1d48 的實心複本往右下錯開（字：右 2px、下 4px／卡寬 523px＝0.38cqi、0.76cqi；不模糊）。
+   字和驚訝線在同一個 ::before 裡，用 drop-shadow 一起套。Figma 驚訝線的錯位略小（約右 1、下 2），這裡跟字共用同一組 */
+.cat::before { filter: drop-shadow(.38cqi .76cqi 0 var(--ink)); }
+
+/* 12-01 使用者：關於區左右文字都統一小一點點（約 9 成）。
+   原本 標題 clamp(48px, 7.4vw, 132px)、詩句 clamp(18px, 1.6vw, 24px) */
+.about__title { font-size: clamp(44px, 6.6vw, 118px); }
+.about__poem { font-size: clamp(17px, 1.45vw, 22px); }
+
+/* 12-01 loading 數字在 Archivo 載好前會用備用字型、載好後換形狀（使用者看到 94% 時「變形」）：
+   數字與 STREETVOICE AWARDS 先隱藏，main.js 等字型載好加 html.fonts-ok 才淡入 */
+.js .loader__num { opacity: 0; transition: opacity .3s; }
+.js.fonts-ok .loader__num { opacity: 1; }
+/* 第二版：數字用自己放的 Archivo 斜體（Google 字型同一檔，只含英數），不等 Google 下載；STREETVOICE AWARDS 小字不再隱藏 */
+@font-face { font-family: "Archivo Loader"; src: url(../fonts/archivo-italic-latin.woff2) format("woff2"); font-style: italic; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; }
+.loader__num { font-family: "Archivo Loader", var(--f-display); }
+
+/* 12-01 使用者：卡片英文大字、驚訝線的深色部分（外框＋硬陰影）都改 50% 透明看看。
+   驚訝線描邊在上面 .cat／.cat--4 的 --mark 圖裡加了 stroke-opacity='.5'（拿掉這個屬性＝還原）。
+   原本 外框 2.4px var(--ink)、陰影 drop-shadow(.38cqi .76cqi 0 var(--ink)) */
+/* 12-01 再改：50% 深藍 → 實色 #0b1d48（驚訝線描邊也改在 --mark 圖裡 stroke='%230b1d48'） */
+/* 12-02 使用者：改 #303f63（試過 50% 深藍、#6d7791、#3c4a6d、#0b1d48） */
+.cat::before { -webkit-text-stroke-color: #303f63; filter: drop-shadow(.38cqi .76cqi 0 #303f63); }
+
+/* 12-01 使用者：跑馬燈上下邊線 1px、深藍 50%（試過 30%）。原本 1px solid var(--ink)（11-27 定的） */
+.ticker { border-block: 1px solid rgb(11 29 72 / .5); }
+/* 12-02 使用者：跑馬燈文字顏色改 #303f63 看看（原本 var(--ink) #0b1d48；驚訝線是藍色另外設，不受影響） */
+.ticker { color: #303f63; }
+
+/* ============================================================
+   12-02 新頁「歷年回顧」history.html（使用者：跟得獎作品／評審介紹同概念，放 header）
+   先做簡單版：藍天底（同關於區漸層）＋四屆卡片 2 欄（手機 1 欄）；第 1、2 屆還沒 KV＝虛線空卡。
+   歷年頁 A／B 提案挑定後整段換掉
+   ============================================================ */
+.hist { background: linear-gradient(180deg, #008cf2 0%, #0679df 50%, #0b60c4 100%); color: #fff; padding-block: clamp(100px, 12vw, 180px); }
+.hist__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 2.4vw, 36px); }
+.hist__card { display: block; color: inherit; text-decoration: none; border-radius: clamp(22px, 2.2vw, 32px); overflow: hidden;
+  background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .22);
+  transition: transform .5s var(--ease-x, cubic-bezier(.2, .8, .2, 1)), box-shadow .5s, background-color .3s; }
+.hist__media { aspect-ratio: 16 / 9; overflow: hidden; background: rgb(255 255 255 / .06); display: grid; place-items: center; }
+.hist__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease-x, cubic-bezier(.2, .8, .2, 1)); }
+.hist__ph { font-family: var(--f-display); font-style: italic; font-weight: 800; letter-spacing: .14em; font-size: 13px; opacity: .55; }
+.hist__meta { display: flex; align-items: baseline; gap: .8em; padding: clamp(16px, 1.6vw, 24px) clamp(20px, 2vw, 28px); }
+.hist__year { font-family: var(--f-display); font-style: italic; font-weight: 900; font-stretch: 125%; font-size: clamp(28px, 3vw, 44px); line-height: 1; letter-spacing: -.02em; }
+.hist__name { font-weight: 900; font-size: clamp(16px, 1.3vw, 20px); letter-spacing: .08em; }
+.hist__tag { margin-left: auto; font-style: normal; font-family: var(--f-display); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px; background: var(--sun); color: var(--ink); }
+.hist__card.is-empty { border-style: dashed; background: transparent; }
+a.hist__card:hover, a.hist__card:focus-visible { transform: translateY(-6px); background-color: rgb(255 255 255 / .14); box-shadow: 0 24px 40px -18px rgb(6 26 74 / .5); }
+a.hist__card:hover img { transform: scale(1.04); }
+a.hist__card:active { transform: translateY(-2px) scale(.98); transition-duration: .1s; }
+@media (max-width: 700px) { .hist__list { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .hist__card, .hist__media img { transition: none; } a.hist__card:hover { transform: none; } a.hist__card:hover img { transform: none; } }
+/* 12-02 使用者：歷年卡片玻璃更白一點點。原本 底 白 8%（滑過 14%）、框 白 22%；加 blur 讓它像玻璃 */
+.hist__card { background: rgb(255 255 255 / .14); border-color: rgb(255 255 255 / .32); -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3); }
+.hist__card.is-empty { background: rgb(255 255 255 / .06); }
+a.hist__card:hover, a.hist__card:focus-visible { background-color: rgb(255 255 255 / .2); }
+/* 12-02 使用者：「第四屆」等屆數細一個字重：900 → 700（Noto Sans TC 有載 400／500／700／900） */
+.hist__name { font-weight: 700; }
+/* 12-02 使用者：圖片和下方色塊交接處加一條線區隔：1px 白 32%（同卡片外框） */
+.hist__media { border-bottom: 1px solid rgb(255 255 255 / .32); }
+
+/* 12-02 使用者：頁尾 See you on 左邊的 Logo 先拿掉（HTML 還在，刪這行就回來） */
+.footer__logo { display: none; }
+/* 12-02 使用者：See you on 2027.1.13 小一點（原 clamp(30px, 5.4vw, 92px)） */
+.footer__big { font-size: clamp(26px, 4.4vw, 74px); }
+
+/* 12-02 使用者：評審介紹照片框加細白框（1px；先 20%，同日改 50%）。用疊在照片上的內框，hover 變圓時跟著圓、照片放大不會蓋掉 */
+.judge__img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); pointer-events: none; z-index: 1; }
+
+/* 12-02 順暢度：About 雲原本 CSS 即時模糊＋降飽和（blur 2px、saturate .6），捲動時整張 2231px 圖每格重算。
+   改成把同樣效果做進圖 about-sky.webp（478K→190K），這裡拿掉濾鏡，並升成獨立圖層讓捲動只搬不重畫 */
+.about__sky { will-change: transform; }
+.about__sky img { filter: none; }
+/* 12-02 使用者：評審卡右下圓形「＋」外框 1.5px → 1px（加號線不動） */
+.judge__plus { border-width: 1px; }
+
+/* 12-02 開場絲滑：主視覺整台震動時的獨立圖層改由 main.js 在開場期間加（常駐會吃記憶體） */
+
+/* 12-02 使用者回報「動畫跑完整個畫面像跳電一秒」：開場時 Lenis 用 overflow:hidden 鎖捲動（捲軸消失），跑完解鎖捲軸冒出來，
+   有實體捲軸的電腦（外接滑鼠的 Mac、Windows）畫面寬度瞬間少 15px 左右 → 主視覺全部重排重畫。
+   改成一直預留捲軸位置（寬度不再變）；鎖住時那條空位塗成載入畫面的藍。觸控板／自動隱藏捲軸的 Mac 不受影響 */
+html { scrollbar-gutter: stable; }
+html.lenis-stopped { background-color: var(--sky-600); }
+/* 待機時一直在動的幾層（碎石、Logo、左右雲、衝撞線、旗面）一開始就是獨立圖層，免得開場一結束、待機動畫開始時才一口氣建立 */
+.kv__rock .kv__m, .kv__logo .kv__m, .kv__cloud-l .kv__m, .kv__cloud-r .kv__m, .kv__lines .kv__m, .kv__cloth { will-change: transform; }
+
+/* 12-03 使用者：評審卡右下「＋」不夠直覺，比較四款後選「⋯」（三個點）。圓框 1px 照舊；滑過變黃底、點變深藍放大 1.12（取代原本＋轉 90°）。比較頁 變體_評審icon.html */
+.judge__plus::before { left: 50%; top: 50%; right: auto; width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Ccircle cx='5' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='19' cy='12' r='2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000'%3E%3Ccircle cx='5' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='19' cy='12' r='2'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .4s var(--ease), background-color .3s; }
+.judge__plus::after { display: none; }
+@media (hover: hover) {
+  .judge__btn:hover .judge__plus { transform: none; }
+  .judge__btn:hover .judge__plus::before { background: var(--ink); transform: scale(1.12); }
+}
+
+/* 12-03 使用者：「目前線框色都改跑馬燈的深色」→ 深色線框一律 #303f63（跑馬燈字色）。
+   原值：.cat 框 20% 深藍、.cat__desc 分隔線 var(--ink)、.genre__head 底線 var(--ink)、.jury__text 分隔線 12% 深藍、
+   評審彈窗左右鈕框 var(--ink)、跑馬燈上下邊線 50% 深藍、單曲編號描邊 var(--ink)。白色線框（評審照片框、舊 .hist）不在內 */
+.cat { border-color: #303f63; }
+.cat__desc { border-top-color: #303f63; }
+.genre__head { border-bottom-color: #303f63; }
+.jury__text { border-top-color: #303f63; }
+.modal__nav button { border-color: #303f63; }
+.ticker { border-block-color: #303f63; }
+.song__no { -webkit-text-stroke-color: #303f63; }
+
+/* 12-03 評選卡疊衝撞線試過（10%、只取右叢、放大到 500%），使用者決定拿掉 */
+
+/* 12-03 使用者：評審卡「…」點點尺寸同得獎作品頁「閱讀評語」——點 2px、中心距 5px（原遮罩版：點約 2.7px、距約 4.7px） */
+.judge__plus::before { -webkit-mask: none; mask: none; width: 2px; height: 2px; margin: -1px 0 0 -1px; border-radius: 50%; background: #fff; box-shadow: -5px 0 #fff, 5px 0 #fff; }
+@media (hover: hover) {
+  .judge__btn:hover .judge__plus::before { background: var(--ink); box-shadow: -5px 0 var(--ink), 5px 0 var(--ink); }
+}
+/* 12-03 使用者：評審卡 hover 時照片框也變黃（同得獎作品頁照片 hover 變黃；平常白 50%、1px） */
+.judge__img::after { transition: box-shadow .3s; }
+@media (hover: hover) {
+  .judge__btn:hover .judge__img::after { box-shadow: inset 0 0 0 1px var(--sun); }
+}
+/* 12-03 使用者：淺色底小標（eyebrow--ink：首頁 02 Categories、得獎作品 03 Winners）前的驚訝線外框改 #303f63（原 #c99a00）；深色底的 01 About、04 Jury 不動 */
+.eyebrow--ink { color: var(--ink); } /* 12-03 使用者：首頁 02 小標規格同得獎作品頁 03——字 #0b1d48（原亮藍 #1556c9） */
+.eyebrow--ink .bars path { stroke: var(--ink); stroke-width: 1px; vector-effect: non-scaling-stroke; } /* 外框同字色、露約 .5px（同得獎作品頁） */
+/* 12-03 使用者：首頁評選卡不要 hover（不浮起、不加陰影） */
+.cat:hover { transform: none; box-shadow: none; }
+/* 12-03 使用者：評選說明裡的日期粗體改 #1172d9（試過 #1486ff，改回） */
+.rule__lead b { color: #1172d9; }
+/* 12-03 使用者：評審卡「召集人」膠囊加 1px 深框，深色（框＋字）統一 #303f63 */
+.judge__role { border: 1px solid #303f63; color: #303f63; }
+/* 12-03 使用者：評審彈窗 X 圓圈加 1px 深框（同召集人膠囊 #303f63；用內陰影畫，X 位置不跑掉） */
+.modal__close { box-shadow: inset 0 0 0 1.2px #303f63; width: 40px; height: 40px; top: 13px; right: 15px; } /* 12-03 使用者：X 鈕再左移 2px（右 13→15，不再嚴格同心）；框 1→1.2px；圓圈 48→40px 同上一位／下一位鈕；上右距 13，跟彈窗圓角 33 同心（曾試右 16、14） */
+.modal__close span { left: 12px; right: 12px; top: 19.4px; height: 1.2px; } /* X 線 2→1.2px、長度照比例 20→16px、置中 */
+/* 12-03 使用者：評審彈窗上一位／下一位箭頭改純線條（原文字 ←→）；線寬 1.5、圓頭，顏色跟按鈕字色走（hover 變白也跟著） */
+.modal__nav button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
+/* 12-03 使用者「卡微調」（評審彈窗）：
+   ①左圖右文中間加 1px #303f63 分隔線（手機上下排時改在圖下方）
+   ②評審照片檔本身四角是透明圓角（各邊吃進 7～9px／560）、少數右緣有一條淺色邊 → 圖放大 4% 裁掉，彈窗裡就不會露出圓角和白邊
+   ③「Jury」職稱改用跟頁碼「07 / 20」一樣的字體（斜體寬字 800） */
+.modal__img { overflow: hidden; border-right: 1px solid #303f63; }
+.modal__img img { transform: scale(1.04); }
+@media (max-width: 700px) { .modal__img { border-right: 0; border-bottom: 1px solid #303f63; } }
+.modal__role { font-family: var(--f-display); font-style: italic; font-weight: 800; position: relative; left: 2px; color: #1172d9; letter-spacing: .1em; } /* 12-03 使用者：Jury 字距近一點 .2→.1em；統一右移 2px；顏色同首頁評選說明日期 #1172d9（原 #1556c9） */
+/* 12-03 使用者：評審彈窗上一位／下一位圓圈統一小一點（48→40px） */
+.modal__nav button { width: 40px; height: 40px; border-width: 1.2px; } /* 12-03 使用者：圓圈框 1.5→1→1.2px */
+.modal__nav button svg path { stroke-width: 1.2px; vector-effect: non-scaling-stroke; } /* 12-03 使用者：箭頭線實際 1.2px（原約 1.1px，試過 1px） */
+/* 12-03 使用者：評審彈窗卡片外框加白線，同評審小卡照片框（1px 白 50%）；用蓋在最上層的 ::after 畫，照片才不會把框蓋掉 */
+.modal__card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); pointer-events: none; z-index: 3; }
+/* 12-03 使用者：X 關閉鈕也要 hover，同上一位／下一位鈕（滑過變深底、X 變白） */
+.modal__close, .modal__close span { transition: background-color .3s; }
+.modal__close:hover { background: var(--ink); }
+.modal__close:hover span { background: #fff; }
+/* 12-03 使用者「apple-design 修卡片、膠囊、圓角」：內外同心（外圓角＝內圓角＋間距）
+   評審小卡：「召集人」膠囊高約 24（半徑 12）、離照片邊 12 → 照片圓角 12＋12＝24（原 20）；手機膠囊高約 20、離邊 8 → 18（原 16）
+   評審彈窗：X 鈕半徑 20、離上緣 14 → 卡片圓角 20＋14＝34（原 28） */
+.judge__img { border-radius: 25px; } /* 12-03 改奇數：膠囊半徑約 12＋離邊 13＝25 */
+.judge__role { top: 13px; left: 13px; }
+@media (max-width: 640px) { .judge__img { border-radius: 19px; } .judge__role { top: 9px; left: 9px; } } /* 手機：膠囊半徑約 10＋離邊 9＝19 */
+.modal__card { border-radius: 33px; } /* 12-03 改奇數：X 鈕半徑 20＋離邊 13＝33 */
+/* 12-03 使用者：手機版選單背景的兩條斜向漸層線拿掉，只留純色底 */
+.menu { background-image: none; }
+/* 12-03 使用者：漢堡選單鈕要有 hover（三條線變黃；打開後的 X 也一樣）。只在有滑鼠的裝置，手機點完不會卡黃 */
+.nav__toggle { transition: color .25s; }
+.nav__toggle span { transition: transform .45s var(--ease), top .45s var(--ease), opacity .3s, background-color .25s; }
+@media (hover: hover) {
+  .nav__toggle:hover { color: var(--sun); }
+}
+.nav__toggle:focus-visible { color: var(--sun); }
+/* 12-03 使用者：選單項目也要黃色 hover（中文大字＋英文小字一起變黃；所在頁本來就是黃） */
+.menu li a { transition: color .25s; }
+@media (hover: hover) {
+  .menu li a:hover { color: var(--sun); }
+}
+.menu li a:focus-visible { color: var(--sun); }
+/* 12-03 使用者：手機版 header Logo 要同網頁版 → HTML 拿掉手機專用 nav-head-m.svg，手機也用 logo-sva-2025.svg；寬度同網頁版最小值 92px（原手機 50px 是給小 icon 用的） */
+@media (max-width: 900px) { .nav__brand .nav__logo { width: 92px; } }
+/* 12-03 RWD：小螢幕評審彈窗內容放不下時，原本整張卡一起捲 → 白框和 X 鈕跟著跑掉。改成卡片不捲、只捲文字區，框和 X 鈕固定 */
+@media (max-width: 700px) {
+  .modal__card { display: flex; flex-direction: column; overflow: hidden; }
+  .modal__img { flex: none; }
+  .modal__body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+}
+/* 12-03 RWD：手機漢堡鈕 30×30、Logo 高約 30 太小不好點 → 加大透明的可點範圍到 44px，外觀不變 */
+@media (max-width: 900px) {
+  .nav__toggle::before { content: ""; position: absolute; inset: -7px; }
+  .nav__brand::before { content: ""; position: absolute; inset: -7px -4px; }
+}
+/* 12-03 使用者「10 改」：首頁「歷年回顧」卡 hover 陰影減輕，同歷年頁卡片 hover（原 rgb(6 26 74 / .5)） */
+a.hist__card:hover, a.hist__card:focus-visible { box-shadow: 0 40px 60px -24px rgba(11, 29, 72, .4); }
+/* 12-03 使用者「11 改」：深色底小標（01 About、04 Jury 等）驚訝線外框改細 1px，同其他小標；顏色維持 */
+.eyebrow:not(.eyebrow--ink) .bars path { stroke-width: 1px; vector-effect: non-scaling-stroke; }
+
+/* 12-03 使用者（「你改改看」）：手機版日期原本照 Figma 貼頂、會跟導覽列重疊 → 移到導覽列下方（導覽列高＋8px） */
+@media (max-width: 900px) { .hero__ui { --date-floor: calc(var(--nav-h) + 8px); } }
+
+/* 12-03 使用者選變體 1「刻度尺」（比較頁 變體_評審頁碼.html）：評審彈窗頁碼不再顯示「05 / 20」（像年份）→ 20 根細刻度＝20 位評審，這位是 1.2px 長藍線＋上方數字，走過的刻度深一點，尾端灰字總數 */
+.modal__count { position: relative; display: flex; flex: 1 1 auto; max-width: 260px; min-width: 120px; height: 40px; align-items: flex-end; font-style: normal; color: #0b1d48; }
+.mc__rail { position: relative; display: flex; justify-content: space-between; align-items: flex-end; width: calc(100% - 24px); height: 22px; padding-bottom: 6px; }
+.mc__rail span { width: 1px; height: 7px; background: #303f63; opacity: .35; transition: opacity .3s, height .3s; }
+.mc__rail span.is-past { opacity: .7; }
+.mc__rail span.is-on { width: 1.2px; height: 16px; background: #1486FF; opacity: 1; }
+.mc__num { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--f-display); font-style: normal; font-weight: 700; font-size: 13px; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: #0b1d48; transition: left .35s cubic-bezier(.2,.7,.2,1); }
+.mc__end { position: absolute; right: 0; bottom: 4px; width: 18px; text-align: right; font-family: var(--f-display); font-style: normal; font-weight: 500; font-size: 11px; line-height: 13px; color: #6B7999; }
+@media (prefers-reduced-motion: reduce) { .mc__num, .mc__rail span { transition: none; } }
+/* 12-04 使用者「Header hover 改黃色」：選單字本來就變黃；Logo（白色 SVG 圖）原本 hover 只變淡 .85 → 改成整個變黃（--sun）。做法：Logo 形狀當遮罩、上面疊一層黃，hover 時黃層出現、白圖隱藏 */
+.nav__brand::after { content: ""; position: absolute; inset: 0; background: var(--sun); -webkit-mask: url("../img/logo-sva-2025.svg") center / contain no-repeat; mask: url("../img/logo-sva-2025.svg") center / contain no-repeat; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.nav__brand .nav__logo { transition: opacity .2s; }
+.nav__brand:hover .nav__logo, .nav__brand:focus-visible .nav__logo { opacity: 0; }
+.nav__brand:hover::after, .nav__brand:focus-visible::after { opacity: 1; }
+
+/* 12-04 使用者：獎項評選方式加「位置條」（概念取自得獎頁分頁變體 2）：桌機橫捲時卡片下方 1px 細條，深色段＝目前看到的範圍；手機卡片直排不顯示 */
+.rule__meter { display: block; position: relative; width: 80px; height: 1px; margin: clamp(24px, 4vh, 48px) auto 0; background: color-mix(in srgb, #6B7999 35%, transparent); border-radius: 1px; overflow: hidden; }
+.rule__meter i { position: absolute; top: 0; bottom: 0; left: 0; width: 50%; background: #0b1d48; border-radius: 1px; }
+@media (max-width: 900px) { .rule__meter { display: none; } }

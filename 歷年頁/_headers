@@ -1,0 +1,11 @@
+# Cloudflare 快取設定：重複造訪時不用每個檔都回伺服器問一次
+# CSS／JS 網址有 ?v= 版本號，改了就是新網址 → 放一年
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+# 圖片沒有版本號（換圖不改檔名）→ 放 1 天，過期後先給舊的、背景再更新
+/assets/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
