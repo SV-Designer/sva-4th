@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>歷年回顧｜StreetVoice Awards 第四屆街聲年度音樂趨勢大獎</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="StreetVoice Awards 第四屆街聲年度音樂趨勢大獎，集結年度十大新音樂人、年度十大單曲、年度評審團推薦獎、分類榜綜合表現，體現年度最具代表性的音樂指標。">
+<meta name="theme-color" content="#1f6fe0">
+<meta property="og:title" content="StreetVoice Awards 第四屆街聲年度音樂趨勢大獎">
+<meta property="og:description" content="StreetVoice Awards 第四屆街聲年度音樂趨勢大獎，集結年度十大新音樂人、年度十大單曲、年度評審團推薦獎、分類榜綜合表現，體現年度最具代表性的音樂指標。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://streetvoice.com/pages/saa/history.html">
+<meta property="og:image" content="https://streetvoice.com/pages/saa/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon-sv.png?v=20261126b" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon-sv.png?v=20261126b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Montserrat:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/main.css?v=20261204b">
+<script>/* 12-02 標題文字排版變體：使用者選定 1（預設）；?txt=0 看原版、2|3 看其他案 */(()=>{const t=new URLSearchParams(location.search).get("txt")||"1";if(/^[123]$/.test(t))document.documentElement.dataset.txt=t;})();</script>
+<script>/* 12-02 雲變體：使用者選定 1（預設）；?cloud=0 看原版、2|3 看其他案 */(()=>{const c=new URLSearchParams(location.search).get("cloud")||"1";if(/^[123]$/.test(c))document.documentElement.dataset.cloud=c;})();</script>
+<style>
+/* 12-02 使用者選定 fd 提案 B「往天空捲」，從 變體_歷年頁_fd.html 搬來（只留 B；A、切換列、卡片框變體不搬）。不載 main.js：B 自己接管捲動 */
+:root {
+  --sky-950: #061a4a; --sky-900: #0a2c78; --sky-800: #0f3f9e; --sky-700: #1556c9;
+  --sky-600: #1f6fe0; --sky-500: #3388f0; --sky-300: #8ccaff; --sky-100: #e2f2ff;
+  --cloud: #f7f9fd; --ink: #0b1d48; --ink-2: #3a4d7a; --sun: #ffe03d; --flag: #ef4a36;
+  --e4: #ffe457; --e3: #79baff; --e2: #4ea4ff; --e1: #1486ff;   /* 官網評選卡片四色 */
+  --ph: #cfd5df;                                                /* 佔位灰 */
+  --f-display: "Archivo", "Noto Sans TC", system-ui, sans-serif;
+  --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --pad: clamp(16px, 4.2vw, 72px);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; font-family: var(--f-body); font-size: 16px; line-height: 1.75; color: var(--ink); background: var(--sky-600); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bars { overflow: visible; fill: var(--sun); stroke: var(--ink); stroke-width: 4.4; stroke-linejoin: round; paint-order: stroke; }
+
+/* 佔位縮圖 */
+.ph { display: grid; place-items: center; width: 100%; height: 100%; background: var(--ph); color: var(--ink-2); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-align: center; }
+
+
+/* =====================================================================
+   B 往天空捲
+   ===================================================================== */
+.b-stage { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+.b-world { position: absolute; left: 0; right: 0; top: 0; will-change: transform;
+  background: linear-gradient(to top, #cfeaff 0%, #8ccaff 10%, #3388f0 28%, #1f6fe0 42%, #1556c9 58%, #0f3f9e 72%, #0a2c78 86%, #061a4a 100%); }
+.b-world > * { position: absolute; }
+.b-land { left: 50%; bottom: 0; width: max(100vw, 1100px); transform: translateX(-50%); }
+.b-front { left: 0; bottom: 0; width: max(100vw, 1000px); }
+.b-far { left: 0; right: 0; bottom: 0; height: 100%; pointer-events: none; }
+.b-far img { position: absolute; opacity: .5; }
+.b-ground { left: 0; right: 0; bottom: 0; height: calc(var(--vh) * 1); display: grid; grid-template-rows: auto 1fr; justify-items: center; padding: 18vh 16px 0; color: #fff; text-align: center; }
+.b-ground h1 { font-weight: 900; font-size: clamp(48px, 6.4vw, 100px); line-height: 1.02; letter-spacing: .04em; text-shadow: 0 2px 30px rgba(6, 26, 74, .3); }
+.b-ground p { margin-top: 12px; font-size: 17px; font-weight: 700; letter-spacing: .08em; }
+.b-hint { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 18px; /* 12-02 使用者：提示移到「歷年回顧」上方 */ font-size: 13px; letter-spacing: .14em; font-weight: 700; }
+.b-hint svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: hint 1.6s var(--ease) infinite; }
+@keyframes hint { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(6px); opacity: .6; } }
+@keyframes hint-up { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-6px); opacity: .6; } }
+html.b-up .b-hint { flex-direction: column-reverse; }
+html.b-up .b-hint svg { animation-name: hint-up; } /* 12-02 往上捲版：箭頭在字上方、往上跳 */
+.b-now { left: 50%; bottom: calc(max(100vw, 1000px) * .1); transform: translateX(-50%); width: min(460px, 76vw); z-index: 2; }
+.b-card { display: block; padding: 4px; /* 12-02 使用者：白框細一點（原 6px）；12-03 圓角改奇數：3→2→4px（使用者「8 改」） */ background: var(--cloud); border: 1px solid #303f63; /* 12-02 使用者：邊線色同首頁評選卡大字（GENRES 等）的描邊色 #303f63；原 var(--ink) #0b1d48 */ border-radius: 18px; /* 12-03 同心精準版：內 13＋白框 4＋邊線 1（原 17） */ /* 12-03 改奇數：外 17＝內 13＋白框 4（原 16→15） */ box-shadow: 0 30px 50px -24px rgba(11, 29, 72, .3); /* 12-03 使用者：陰影太重 → 同得獎作品頁 #0b1d48 30%（原 #061a4a 65%） */ transition: transform .5s var(--spring), box-shadow .4s; }
+.b-card:hover, .b-card:focus-visible { transform: translateY(-6px) scale(1.015); box-shadow: 0 40px 60px -24px rgba(11, 29, 72, .4); } /* 12-03 hover 也減輕（原 70%） */
+.b-card:active { transform: scale(.985); transition-duration: .12s; }
+.b-thumb { display: block; aspect-ratio: 1200 / 630; /* 12-04 使用者：四屆圖框統一 1200x630 */ border-radius: 13px; /* 外圓角 17＝內 13＋白框 4，同心、都奇數 */ overflow: hidden; }
+.b-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.b-cap { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 12px 8px; /* 12-02 使用者：左右往內 4px、往上 4px（原 10px 8px 4px） */ color: #303f63; /* 12-03 使用者：改跑馬燈字色 #303f63（原 var(--ink) #0b1d48） */ }
+.b-cap b { font-size: 18px; font-weight: 900; letter-spacing: .08em; }
+.b-cap i { font-family: var(--f-display); font-weight: 800; font-stretch: 112%; font-size: 16px; }
+.b-cap .tag { font-size: 12px; font-weight: 700; /* 12-02 再細一級（800 實際顯示為 900） */ color: #303f63; /* 12-03 原 var(--ink) */ background: var(--sun); border: 1px solid #303f63; padding: 0 10px 2px; border-radius: 999px; letter-spacing: .04em; position: relative; top: -2px; } /* 12-02 整顆上移 2px；膠囊內文字再上移 1px（上下內距 1/1 → 0/2） */
+.b-isle { left: 0; right: 0; height: calc(var(--vh) * .8); display: flex; align-items: center; gap: clamp(24px, 5vw, 80px); padding-inline: clamp(56px, 12vw, 200px) var(--pad); }
+.b-isle--r { flex-direction: row-reverse; padding-inline: var(--pad) clamp(56px, 12vw, 200px); }
+.b-isle__card { position: relative; isolation: isolate; width: min(500px, 68vw); flex: none; }
+@media (min-width: 901px) { .b-isle__card { flex: 0 1 auto; min-width: 280px; } .b-isle__txt { flex: none; } } /* 12-03 RWD 二輪：901～約 1000 年份／屆名被擠出畫面 → 文字區保持原寬、卡片讓位縮小（寬螢幕卡片仍 500） */
+.b-isle__cloud { position: absolute; left: -16%; bottom: -52%; width: 136%; max-width: none; pointer-events: none; z-index: -1; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 86%, transparent); }
+.b-isle--r .b-isle__cloud { left: auto; right: -16%; transform: scaleX(-1); }
+.b-isle__cloud.in { z-index: 1; bottom: -58%; width: 120%; left: -14%; opacity: .95; -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 52%); mask-image: linear-gradient(to bottom, transparent 30%, #000 52%); }
+.b-isle--r .b-isle__cloud.in { right: -14%; left: auto; }
+.b-isle__txt { position: relative; z-index: 2; color: #fff; }
+.b-isle__txt b { display: block; font-weight: 900; font-size: clamp(48px, 6vw, 96px); line-height: 1; letter-spacing: .04em; text-shadow: 0 2px 24px rgba(6, 26, 74, .35); }
+.b-isle__txt i { display: block; position: relative; left: 4px; margin-bottom: 10px; font-family: var(--f-display); font-weight: 900; font-stretch: 125%; font-size: clamp(20px, 2vw, 32px); line-height: 1; opacity: .9; } /* 12-02 使用者：年份移到屆名上面、小一點（原 28～48px） */
+.b-isle__txt small { display: block; margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: .1em; opacity: .8; }
+.b-sky-top { left: 0; right: 0; height: calc(var(--vh) * .4); display: grid; place-items: center; color: rgba(255, 255, 255, .78); text-align: center; font-size: 14px; letter-spacing: .14em; font-weight: 700; }
+.b-sky-top button { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 12px; color: #fff; font-weight: 700; letter-spacing: .14em; } /* 12-02 使用者：改成「降落」＋雙層箭頭，不要膠囊 */
+.b-sky-top button svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: hint 1.6s var(--ease) infinite; }
+.b-sky-top button:hover { color: var(--sun); } .b-sky-top button:hover svg { stroke: var(--sun); }
+@media (prefers-reduced-motion: reduce) { .b-sky-top button svg { animation: none; } }
+.b-stars { left: 0; right: 0; height: calc(var(--vh) * 1.2); pointer-events: none; background-image: radial-gradient(2px 2px at 12% 20%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 30% 60%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 58% 30%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 76% 70%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 90% 18%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 44% 85%, #fff 50%, transparent 51%); opacity: .9; }
+.b-meter { position: fixed; left: clamp(14px, 2.4vw, 36px); top: 50%; z-index: 20; transform: translateY(-50%); height: min(52vh, 420px); width: 120px; color: #fff; }
+.b-meter::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .5); }
+.b-meter ol { position: absolute; inset: 0; }
+.b-meter li { position: absolute; left: 0; transform: translateY(50%); }
+.b-meter button { text-shadow: 0 1px 8px rgba(6, 26, 74, .8); display: flex; align-items: center; gap: 10px; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .08em; opacity: .65; transition: opacity .2s; min-height: 32px; }
+.b-meter button::before { content: ""; width: 11px; height: 11px; border-radius: 50%; border: 1px solid #fff; background: var(--sky-800); }
+.b-meter button[aria-current="true"] { opacity: 1; }
+.b-meter button[aria-current="true"]::before { background: var(--sun); border-color: #303f63; /* 12-03 線框統一跑馬燈字色（原 var(--ink)） */ }
+.b-mark { position: absolute; left: -1.5px; bottom: 0; width: 14px; height: 14px; margin-bottom: -7px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 3px rgba(255, 224, 61, .28); pointer-events: none; z-index: 1; } /* 12-02 參考 ux 版：黃點隨捲動連續滑動＋光暈 */
+@media (prefers-reduced-motion: reduce) { .b-hint svg { animation: none; } .b-card { transition: none; } }
+@media (max-width: 900px) { /* 12-03 RWD：原 700，701～900 年份文字被切 → 改 900 */
+  .b-ground { padding-top: 15vh; }
+  .b-ground p { font-size: 15px; }
+  .b-now { width: 82vw; bottom: 150px; }
+  .b-isle, .b-isle--r { flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding-inline: 52px 16px; }
+  .b-isle--r { align-items: flex-end; }
+  .b-isle__card { width: min(300px, 76vw); }
+  .b-isle__txt b { font-size: 40px; } .b-isle__txt i { font-size: 18px; margin-bottom: 6px; }
+  .b-isle__txt small { display: none; }
+  .b-isle--r .b-isle__txt { text-align: right; }
+  .b-meter { display: none; } /* 12-03 使用者：手機版拔掉高度尺（原 width 30px、只剩圓點） */
+  .b-meter button span { display: none; }
+}
+
+/* ===== 12-02 標題文字排版變體（?txt=1|2|3；不帶參數＝上面原版）===== */
+/* txt=1 年份主角：空心超大年份＋驚訝線，屆名與英文用 1px 細線串成一列 */
+html[data-txt="1"] .b-isle__txt { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 12px; filter: drop-shadow(0 1px 3px rgba(6, 26, 74, .5)) drop-shadow(0 2px 18px rgba(6, 26, 74, .3)); }
+html[data-txt="1"] .b-isle__txt i { grid-column: 1 / -1; position: relative; left: 0; margin: 0 0 6px -.04em; font-family: var(--f-display); font-style: italic; font-weight: 800; font-stretch: 125%; font-size: clamp(76px, 8.8vw, 140px); line-height: .9; /* 12-02 使用者：整體縮小 80%（原 96～176px） */ letter-spacing: -.03em; color: #fff; /* 12-02 使用者：填白 100%（試過 30%、10%）（原 transparent 空心） */ -webkit-text-stroke: 1.2px #fff; opacity: 1; }
+html[data-txt="1"] .b-isle__txt i::after { content: ""; position: absolute; right: -.34em; top: -.16em; width: .36em; aspect-ratio: 134 / 90; background: var(--sun); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='16 26 134 90'%3E%3Cpath d='M46.1 47c.9.7 4.6 16.4 5.1 18.5l4.8 18.2c1.6 6.3 3.2 13.2 4.9 19.4-1.1.4-3.6 2-4.7 2.7-4.3 2.7-9.7 6-13.6 9.2-1.1-2.2-2.1-4.5-3.2-6.7-1.2-2.8-3.2-6.5-4.5-9.4l-9.3-19.2-5.9-12.3c-.9-1.9-1.8-4-2.8-5.8 1.9-.8 4.3-2.1 6.2-3.1l10.7-5.5c4-2.1 8.4-4 12.3-6Z'/%3E%3Cpath d='M70 103.5 77.5 31.5 114.5 28 92 101Z'/%3E%3Cpath d='M128.2 54c1.7 1.5 5.2 3.7 7.2 5.1 4.9 3.5 9.1 6.6 13.6 10.5-2.5 3.6-5.8 7.4-8.5 10.9-6 7.8-12 16-18.2 23.7-.9 1.1-1.9 2.7-2.7 3.8-5.3-3.4-8.6-4.8-14.6-7 1-1.4 2.5-5 3.3-6.8l5.8-12.4c4.3-9.2 9.4-18.7 14.1-27.8Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='16 26 134 90'%3E%3Cpath d='M46.1 47c.9.7 4.6 16.4 5.1 18.5l4.8 18.2c1.6 6.3 3.2 13.2 4.9 19.4-1.1.4-3.6 2-4.7 2.7-4.3 2.7-9.7 6-13.6 9.2-1.1-2.2-2.1-4.5-3.2-6.7-1.2-2.8-3.2-6.5-4.5-9.4l-9.3-19.2-5.9-12.3c-.9-1.9-1.8-4-2.8-5.8 1.9-.8 4.3-2.1 6.2-3.1l10.7-5.5c4-2.1 8.4-4 12.3-6Z'/%3E%3Cpath d='M70 103.5 77.5 31.5 114.5 28 92 101Z'/%3E%3Cpath d='M128.2 54c1.7 1.5 5.2 3.7 7.2 5.1 4.9 3.5 9.1 6.6 13.6 10.5-2.5 3.6-5.8 7.4-8.5 10.9-6 7.8-12 16-18.2 23.7-.9 1.1-1.9 2.7-2.7 3.8-5.3-3.4-8.6-4.8-14.6-7 1-1.4 2.5-5 3.3-6.8l5.8-12.4c4.3-9.2 9.4-18.7 14.1-27.8Z'/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(14deg); }
+html[data-txt="1"] .b-isle__txt b { font-weight: 700; /* 12-02 使用者：細一級（800 實際顯示為 900，因中文字型只載 400/500/700/900） */ font-size: clamp(22px, 2.1vw, 32px); letter-spacing: .02em; text-shadow: none; }
+html[data-txt="1"] .b-isle__txt small { grid-column: 3; margin: 0; font-family: var(--f-display); font-size: 12px; font-weight: 600; letter-spacing: .04em; opacity: .9; }
+html[data-txt="1"] .b-isle__txt::after { content: ""; grid-row: 2; grid-column: 2; height: 1px; min-width: 40px; background: rgba(255, 255, 255, .7); }
+html[data-txt="1"] .b-isle--r .b-isle__txt { text-align: right; }
+/* 12-02 使用者：線＋StreetVoice Awards 對齊「第三屆」底部（原本垂直置中） */
+html[data-txt="1"] .b-isle__txt small { align-self: end; line-height: 1; margin-bottom: .06em; }
+html[data-txt="1"] .b-isle__txt::after { align-self: end; margin-bottom: calc(.5em + .06em); }
+html[data-txt="1"] .b-isle--r .b-isle__txt i::after { right: auto; left: -.3em; top: -.1em; /* 12-02 使用者：離年份近一點（原 left -.42em、top -.16em） */ transform: scaleX(-1) rotate(14deg); }
+
+/* txt=2 直排：屆名直書當主角，年份逐字直落，英文側躺貼 1px 直線，像一面掛旗 */
+html[data-txt="2"] .b-isle__txt { display: flex; align-items: flex-start; gap: clamp(10px, 1vw, 16px); filter: drop-shadow(0 1px 3px rgba(6, 26, 74, .5)) drop-shadow(0 2px 18px rgba(6, 26, 74, .3)); }
+html[data-txt="2"] .b-isle__txt > * { writing-mode: vertical-rl; margin: 0; }
+html[data-txt="2"] .b-isle__txt b { order: 1; font-weight: 800; font-size: clamp(64px, 6.6vw, 108px); line-height: 1; letter-spacing: -.02em; text-shadow: none; }
+html[data-txt="2"] .b-isle__txt i { order: 2; left: 0; padding-top: .3em; font-family: var(--f-display); font-style: normal; font-weight: 700; font-stretch: 125%; font-size: clamp(22px, 2vw, 30px); line-height: 1; letter-spacing: .02em; text-orientation: upright; color: var(--sun); opacity: 1; }
+html[data-txt="2"] .b-isle__txt small { order: 3; align-self: stretch; padding: .4em 0 0 10px; border-left: 1px solid rgba(255, 255, 255, .7); font-family: var(--f-display); font-size: 12px; font-weight: 600; letter-spacing: .12em; opacity: .9; }
+html[data-txt="2"] .b-isle--r .b-isle__txt { flex-direction: row-reverse; }
+html[data-txt="2"] .b-isle--r .b-isle__txt small { border-left: 0; border-right: 1px solid rgba(255, 255, 255, .7); padding: .4em 10px 0 0; }
+
+/* txt=3 旗牌：文字收進一面黃色燕尾旗（呼應主視覺的 SV 旗），斜貼在卡片下緣 */
+html[data-txt="3"] .b-isle__txt { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: center; column-gap: 0; padding: 14px 52px 14px 20px; color: var(--ink); filter: drop-shadow(0 10px 22px rgba(6, 26, 74, .28)); margin-left: calc(-1 * clamp(24px, 5vw, 80px) - clamp(28px, 3vw, 52px)); transform: translateY(clamp(96px, 9.5vw, 136px)) rotate(-4deg); }
+html[data-txt="3"] .b-isle__txt::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sun); border-radius: 4px 0 0 4px; clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 50%, 100% 100%, 0 100%); }
+html[data-txt="3"] .b-isle__txt i { grid-row: 1 / 3; left: 0; margin: 0; padding-right: 16px; margin-right: 16px; border-right: 1px solid var(--ink); align-self: stretch; display: flex; align-items: center; font-family: var(--f-display); font-style: italic; font-weight: 800; font-stretch: 125%; font-size: clamp(30px, 2.8vw, 44px); line-height: 1; letter-spacing: -.02em; opacity: 1; }
+html[data-txt="3"] .b-isle__txt b { font-weight: 800; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.1; letter-spacing: .02em; text-shadow: none; }
+html[data-txt="3"] .b-isle__txt small { margin-top: 4px; font-family: var(--f-display); font-size: 12px; font-weight: 600; letter-spacing: .04em; opacity: 1; color: var(--ink-2); }
+html[data-txt="3"] .b-isle--r .b-isle__txt { margin-left: 0; margin-right: calc(-1 * clamp(24px, 5vw, 80px) - clamp(28px, 3vw, 52px)); padding: 14px 20px 14px 52px; transform: translateY(clamp(96px, 9.5vw, 136px)) rotate(4deg); }
+html[data-txt="3"] .b-isle--r .b-isle__txt::before { border-radius: 0 4px 4px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 26px 50%); }
+
+@media (max-width: 900px) { /* 12-03 RWD：原 700 */
+  html[data-txt] .b-isle__txt small { display: block; }
+  html[data-txt="1"] .b-isle__txt i { font-size: 64px; margin-bottom: 4px; }
+  html[data-txt="1"] .b-isle__txt b { font-size: 24px; }
+  html[data-txt="1"] .b-isle__txt small { font-size: 11px; }
+  html[data-txt="1"] .b-isle__txt { column-gap: 10px; width: min(300px, 76vw); }
+  html[data-txt="2"] .b-isle__txt b { font-size: 52px; }
+  html[data-txt="2"] .b-isle__txt i { font-size: 18px; }
+  html[data-txt="2"] .b-isle__txt small { font-size: 10px; }
+  html[data-txt="3"] .b-isle__txt, html[data-txt="3"] .b-isle--r .b-isle__txt { margin: 6px 0 0; transform: rotate(-3deg); padding: 10px 40px 10px 14px; }
+  html[data-txt="3"] .b-isle--r .b-isle__txt { transform: rotate(3deg); padding: 10px 14px 10px 40px; }
+  html[data-txt="3"] .b-isle__txt::before { clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 50%, 100% 100%, 0 100%); }
+  html[data-txt="3"] .b-isle--r .b-isle__txt::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 20px 50%); }
+  html[data-txt="3"] .b-isle__txt i { font-size: 28px; padding-right: 12px; margin-right: 12px; }
+  html[data-txt="3"] .b-isle__txt b { font-size: 22px; }
+  html[data-txt="3"] .b-isle__txt small { font-size: 10px; }
+}
+
+/* ===== 12-02 雲變體（?cloud=1|2|3；不帶參數＝上面原版）=====
+   雲元素由 </main> 後面的「雲變體」小程式產生；位置用 --b（桌機）／--bm（手機）＝離世界底部幾個螢幕高。
+   兩張雲圖都是「貼畫面邊」的形狀：h-cloud-1 左側是直邊、h-cloud-2 右側是直邊 → 直邊一律藏到畫面外 */
+html[data-cloud] .b-far, html[data-cloud] .b-isle__cloud { display: none; }
+.cl { bottom: calc(var(--vh) * var(--b)); width: var(--w); pointer-events: none; }
+.cl img { display: block; width: 100%; max-width: none; height: auto; filter: blur(var(--bl, 0px)) brightness(var(--br, 1)) saturate(var(--sa, 1)); }
+.cl.n1 { --br: .9; --sa: .92; }    /* 第二屆一帶：天色轉深，雲跟著壓暗 */
+.cl.n2 { --br: .7; --sa: .85; }    /* 第一屆一帶：夜空，月光雲 */
+.cl--drift img { animation: cl-drift 18s ease-in-out infinite alternate; }
+.cl--drift.r img { animation-direction: alternate-reverse; }
+@keyframes cl-drift { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
+@media (max-width: 700px) { .cl { bottom: calc(var(--vh) * var(--bm, var(--b))); width: var(--wm, var(--w)); } }
+
+/* cloud=1 兩側框景：雲只貼在畫面左右邊，比卡片近（視差較快），往上飛時從身旁滑過 */
+html[data-cloud="1"] .cl { opacity: .96; }
+/* 12-02 使用者：雲要明顯浮動、往上滑時有明顯動態
+   ① 浮動：上下左右飄（約 ±28px／±14px，每朵週期不同）
+   ② 捲動：已經飛過的雲從原位往外漂（依高度，不是依速度；--wh 由雲變體產生器算），往回滑漂回原位 */
+html[data-cloud="1"] .cl--drift img { animation: cl-float var(--dur, 11s) ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+@keyframes cl-float { 0% { transform: translate(-30px, 8px); } 50% { transform: translate(6px, -12px); } 100% { transform: translate(30px, 4px); } } /* 12-02 漂浮路徑：±28 → ±14（嫌激烈）→ ±30／±12（要更大，週期拉長讓它慢） */
+html[data-cloud="1"] .cl img { translate: calc(var(--sd, 1) * var(--wh, 0) * .07vw) 0; scale: calc(1 + var(--wh, 0) / 1500); /* 減弱：最多約 7vw（原 16vw） */ transform-origin: 0 60%; } /* 12-02 使用者：上滑時雲往外散：右側雲往右、左側往左，最多約 16 個畫面寬%，放大從內側往外長 */
+html[data-cloud="1"] .cl.sd-l { --sd: -1; }
+html[data-cloud="1"] .cl.sd-l img { transform-origin: 100% 60%; }
+
+/* cloud=2 雲海托底：每屆坐在一片雲海上。後排＝大雲（卡片後、文字下方），前排＝小雲壓過卡片下緣；底部漸層淡出接回天空 */
+.sea { position: absolute; align-items: flex-start; left: 50%; width: max(112vw, 1000px); margin-left: calc(max(112vw, 1000px) / -2); display: flex; pointer-events: none; }
+.sea img { flex: none; width: calc(var(--sw) * var(--k, 1)); max-width: none; height: auto; filter: brightness(var(--br, 1)) saturate(var(--sa, 1)); }
+.sea img.p2 { margin-right: calc(var(--sw) * var(--k, 1) * -.1); -webkit-mask-image: linear-gradient(to left, transparent 0, #000 9%); mask-image: linear-gradient(to left, transparent 0, #000 9%); }     /* 直邊朝右，被右邊那朵蓋住 */
+.sea img.p1 { margin-right: calc(var(--sw) * var(--k, 1) * -.38); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%); mask-image: linear-gradient(to right, transparent 0, #000 12%); } /* 直邊朝左、淡進左邊那朵；右邊雲尾跟下一組的雲尾疊 */
+.sea--back { --sw: 34vw; z-index: -1; top: calc(50% + 96px); -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 72%); mask-image: linear-gradient(to bottom, #000 38%, transparent 72%); }
+.sea--front { --sw: 21vw; z-index: 1; top: calc(50% + min(157px, 20.9vw + 4px) - 40px); margin-left: calc(max(112vw, 1000px) / -2 - 6vw); -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 62%); mask-image: linear-gradient(to bottom, #000 30%, transparent 62%); }
+.sea--front { animation: sea-drift 30s ease-in-out infinite alternate; }
+@keyframes sea-drift { from { translate: -10px 0; } to { translate: 10px 0; } }
+.b-isle[data-lv="2"] .sea { --br: .9; --sa: .92; }
+.b-isle[data-lv="1"] .sea { --br: .7; --sa: .85; }
+@media (max-width: 700px) {
+  .sea--back { --sw: 66vw; top: calc(50% + 150px); }
+  .sea--front { --sw: 46vw; top: calc(50% + 200px); }
+}
+
+/* cloud=3 少量大塊＋景深：遠雲小、糊、淡；近雲大、清楚，只在兩屆之間穿過畫面 */
+.cl--far { --bl: 2px; opacity: .6; }
+.cl--far.c1 img { -webkit-mask-image: linear-gradient(to right, transparent 2%, #000 14%); mask-image: linear-gradient(to right, transparent 2%, #000 14%); }
+.cl--far.c2 img { -webkit-mask-image: linear-gradient(to left, transparent 2%, #000 14%); mask-image: linear-gradient(to left, transparent 2%, #000 14%); }
+.cl--near { width: auto; }
+.cl--near img { width: auto; height: calc(var(--vh) * var(--h)); }
+@media (max-width: 700px) { .cl--near img { height: calc(var(--vh) * var(--hm, var(--h))); } }
+
+@media (prefers-reduced-motion: reduce) { .cl--drift img, .sea--front { animation: none; } html[data-cloud] .cl img { translate: none; scale: none; } }
+/* 12-03 使用者：卡片右後方放一面飄動的旗子（第一屆卡；原誤放第三屆）。素材＝首頁主視覺旗子 h-flag-pole2／h-flag-cloth2；比例照首頁 Figma：整面 353×506（旗面 316×264、旗桿 37×506、旗面頂離桿頂 39）。旗面不能左右翻（有 SV 字），所以旗桿在右、旗面往左伸到卡片後面 */
+.b-flag { position: absolute; z-index: -1; right: 22px; /* 12-03 使用者：左移 10＋6＋6px */ bottom: 100%; transform: translateY(17.5%); /* 12-03 使用者上移共 20px；RWD 修：改用旗子自身高度的比例（36%→17.5%），桌機位置一樣、手機旗桿藏得夠深 */ /* 12-03 旗面整面露在卡片上緣之上：旗子底對齊卡片頂、再往下沉自身高度 36%（旗面底在旗子 60% 高處，沉 36% → 旗面底剛好高出卡片頂一點，旗桿下段藏在卡片後），跟卡片大小無關都準。12-03 使用者「貼齊在圖框後」：旗桿右緣對齊卡片右緣（right 0）。前一版「位置不對」：原 right -9% 旗桿在卡片外、桿底懸空 → 移進卡片右側，桿底藏在卡片後面，像插在卡片後方 */ width: 15%; aspect-ratio: 353 / 506; pointer-events: none; } /* 12-03 使用者：旗子縮小一點（卡寬 24%→18%→15%） */
+.b-flag__pole { position: absolute; right: 0; top: 0; width: 10.48%; height: 100%; max-width: none; }
+.b-flag__cw { position: absolute; left: 0; top: 7.71%; width: 89.52%; height: 52.17%; transform-origin: 100% 40%; animation: b-flag-sway 2.6s ease-in-out infinite alternate; }
+@keyframes b-flag-sway { from { transform: skewY(-.6deg) scaleX(.99); } to { transform: skewY(.8deg) scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .b-flag__cw { animation: none; } }
+/* 12-03 RWD：年份格原本撐滿整列 → 驚訝線跑到最右邊；改成只佔字寬，驚訝線貼著數字 */
+html[data-txt="1"] .b-isle__txt i { justify-self: start; }
+html[data-txt="1"] .b-isle--r .b-isle__txt i { justify-self: end; }
+/* 12-03 使用者：「StreetVoice Awards」小字上移 2px */
+html[data-txt="1"] .b-isle__txt small { position: relative; top: -2px; }
+/* 12-03 使用者：歷年卡片的圖片加內框線（同卡片外框 1px #303f63；疊在圖上、跟圖片圓角 13 一致，4 屆＋第四屆 Now 卡都有） */
+.b-thumb { position: relative; }
+.b-thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #303f63; pointer-events: none; }
+/* 12-04 使用者：歷年頁 header 只留左上 Logo，選單、漢堡鈕、底色（藍底／漸層／陰影）都拿掉 */
+.page-history .nav__links, .page-history .nav__toggle, .page-history .menu { display: none !important; }
+.page-history .nav, .page-history .nav.is-solid { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.page-history .nav::before, .page-history .nav::after { display: none; }
+.page-history .nav__brand { opacity: 1; visibility: visible; }
+
+/* 12-04 使用者：有些螢幕尺寸「歷年回顧」字和第四屆卡片重疊 → 卡片改放進地面區同一個版面（標題一列、卡片佔剩下高度），
+   卡片寬依剩下的高度算（cqh＝容器高），矮螢幕卡片自動縮小，兩者不可能再疊在一起。改前 分析/官網改前原版/history_地面重疊改前_20261204.html */
+.b-ground { grid-template-rows: auto minmax(0, 1fr); row-gap: clamp(12px, 3vh, 32px); padding: max(18vh, calc(var(--nav-h, 76px) + 16px)) 16px min(calc(max(100vw, 1000px) * .1), 22vh); }
+.b-ground h1 { font-size: clamp(40px, min(6.4vw, 11vh), 100px); }
+.b-now { position: relative; left: auto; bottom: auto; transform: none; justify-self: stretch; width: auto; container-type: size; display: flex; justify-content: center; align-items: flex-end; }
+.b-now .b-card { width: min(460px, 76vw, calc((100cqh - 56px) * 1200 / 630)); min-width: 0; text-align: left; }
+@media (max-width: 900px) {
+  .b-ground { padding-top: max(15vh, calc(var(--nav-h, 50px) + 16px)); padding-bottom: 150px; }
+  .b-now .b-card { width: min(82vw, calc((100cqh - 56px) * 1200 / 630)); }
+}
+.b-now .b-cap, .b-now .b-cap > span { white-space: nowrap; } /* 卡片再窄也不讓「第四屆」斷成兩行 */
+/* 12-04 第二輪：視窗很矮（像瀏覽器沒全螢幕）時上下疊放不夠高 → 改成左字右卡並排，卡片照剩下高度縮 */
+@media (max-height: 680px) and (min-aspect-ratio: 4/3) {
+  .b-ground { grid-template-rows: minmax(0, 1fr); grid-template-columns: auto min(460px, 42vw); justify-content: center; align-items: center; column-gap: clamp(32px, 5vw, 80px); row-gap: 0; padding-bottom: min(calc(max(100vw, 1000px) * .1), 14vh); }
+  .b-now { align-self: stretch; align-items: center; }
+  .b-now .b-card { width: min(100cqw, calc((100cqh - 56px) * 1200 / 630)); }
+}
+/* 12-04 第三輪：使用者「大螢幕圖框都太小、整體太偏」→ 卡片跟著螢幕寬放大（上限 720／640），各屆卡片＋文字整組置中（左右留白相同，留給左側高度尺） */
+@media (min-width: 901px) {
+  .b-isle, .b-isle--r { justify-content: center; padding-inline: clamp(140px, 10vw, 220px); }
+  .b-isle__card { width: clamp(280px, 36vw, 720px); }
+  .b-now .b-card { width: min(clamp(460px, 34vw, 640px), 76vw, calc((100cqh - 56px) * 1200 / 630)); }
+}
+@media (min-width: 901px) and (max-height: 680px) and (min-aspect-ratio: 4/3) {
+  .b-ground { grid-template-columns: auto min(640px, 42vw); }
+  .b-now .b-card { width: min(100cqw, calc((100cqh - 56px) * 1200 / 630)); }
+}
+/* 12-04 第四輪：使用者「iPad 直式前三屆讓圖片和文字置中（參考 iPhone SE）」＋「手機版圖框和文字間距要多一點」→ 卡片與文字同寬、整組置中，間距 14→28px */
+@media (max-width: 900px) {
+  .b-isle, .b-isle--r { align-items: center; gap: 44px; padding-inline: 16px; } /* 第七輪：使用者「直式前三屆圖框和字距離可以再遠」28→44 */
+  .b-isle__card, .b-isle__txt, html[data-txt="1"] .b-isle__txt { width: min(460px, 76vw); } /* 文字變體 1 原本限 300 寬，也要跟卡片同寬 */
+}
+/* 12-04 第五輪：使用者「手機橫拿（844×390 這類）圖框文字整體縮小一點」→ 矮的手機版卡片照高度縮、年份字小一級 */
+@media (max-width: 900px) and (max-height: 500px) {
+  .b-isle, .b-isle--r { gap: 16px; }
+  .b-isle__card, .b-isle__txt, html[data-txt="1"] .b-isle__txt { width: min(300px, 76vw, calc((var(--vh) * .8 - 150px) * 1200 / 630)); }
+  html[data-txt="1"] .b-isle__txt i { font-size: 44px; }
+}
+/* 12-04 第六輪：使用者「手機版歷年回顧跟圖框距離參考電腦版、置中畫面才對」→ 直式手機／平板：標題＋卡片整組在畫面垂直置中，中間距 48px（不再把卡片壓到底部） */
+@media (max-width: 900px) and (max-aspect-ratio: 4/3) {
+  .b-ground { grid-template-rows: auto auto; align-content: center; row-gap: 48px; padding: calc(var(--nav-h, 50px) + 8px) 16px 24px; }
+  .b-now { container-type: normal; }
+  .b-now .b-card { width: min(82vw, 460px); }
+}
+</style>
+</head>
+<body class="page-sub page-history">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bars" viewBox="16 26 134 90"><path d="M46.1 47c.9.7 4.6 16.4 5.1 18.5l4.8 18.2c1.6 6.3 3.2 13.2 4.9 19.4-1.1.4-3.6 2-4.7 2.7-4.3 2.7-9.7 6-13.6 9.2-1.1-2.2-2.1-4.5-3.2-6.7-1.2-2.8-3.2-6.5-4.5-9.4l-9.3-19.2-5.9-12.3c-.9-1.9-1.8-4-2.8-5.8 1.9-.8 4.3-2.1 6.2-3.1l10.7-5.5c4-2.1 8.4-4 12.3-6Z"/><path d="M70 103.5 77.5 31.5 114.5 28 92 101Z"/><path d="M128.2 54c1.7 1.5 5.2 3.7 7.2 5.1 4.9 3.5 9.1 6.6 13.6 10.5-2.5 3.6-5.8 7.4-8.5 10.9-6 7.8-12 16-18.2 23.7-.9 1.1-1.9 2.7-2.7 3.8-5.3-3.4-8.6-4.8-14.6-7 1-1.4 2.5-5 3.3-6.8l5.8-12.4c4.3-9.2 9.4-18.7 14.1-27.8Z"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="nav" data-nav>
+  <a class="nav__brand" href="index.html" aria-label="StreetVoice Awards 回到首頁">
+    <picture><img class="nav__logo" src="assets/img/logo-sva-2025.svg" alt="" width="100" height="33"></picture>
+  </a>
+  <nav class="nav__links" aria-label="主選單">
+    <ul><li><a href="award.html"><span>得獎作品</span></a></li><li><a href="judges.html"><span>評審介紹</span></a></li><li><a href="history.html" aria-current="page"><span>歷年回顧</span></a></li></ul>
+  </nav>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="開啟選單"><span></span><span></span><span></span></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="行動版選單">
+    <ol><li><a href="award.html"><span>得獎作品</span><small>Winners</small></a></li><li><a href="judges.html"><span>評審介紹</span><small>Jury</small></a></li><li><a href="history.html" aria-current="page"><span>歷年回顧</span><small>History</small></a></li></ol>
+  </nav>
+  <div class="menu__foot"><span>2027.1.13</span><div class="socials"><a class="social" href="https://www.facebook.com/StreetVoiceTaiwan/" target="_blank" rel="noopener" aria-label="StreetVoice Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.6V21z"/></svg></a><a class="social" href="https://www.instagram.com/streetvoice_tw/" target="_blank" rel="noopener" aria-label="StreetVoice Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8.2c-.1-1.5-.4-2.8-1.5-3.8-1-1.1-2.4-1.4-3.8-1.5-1.5-.1-6-.1-7.5 0-1.5.1-2.8.4-3.8 1.5S3 6.7 2.9 8.2c-.1 1.5-.1 6 0 7.5.1 1.5.4 2.8 1.5 3.8s2.4 1.4 3.8 1.5c1.5.1 6 .1 7.5 0 1.5-.1 2.8-.4 3.8-1.5 1.1-1 1.4-2.4 1.5-3.8.1-1.5.1-6 0-7.5Zm-2 9.1a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 5c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19 6.7c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3Z"/></svg></a><a class="social" href="https://www.youtube.com/user/StreetVoiceTV" target="_blank" rel="noopener" aria-label="StreetVoice YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3z"/></svg></a></div></div>
+</div>
+
+<main id="main">
+  <div class="b-stage">
+    <div class="b-world">
+      <div class="b-stars" style="top:0"></div>
+      <div class="b-far" data-depth=".55" aria-hidden="true">
+        <img src="assets/img/kv/h-cloud-2-sm.webp" alt="" style="left:-8vw;bottom:calc(var(--vh)*1.7);width:34vw">
+        <img src="assets/img/kv/h-cloud-1-sm.webp" alt="" style="right:-10vw;bottom:calc(var(--vh)*.9);width:30vw;transform:scaleX(-1)">
+        <img src="assets/img/kv/h-cloud-2-sm.webp" alt="" style="right:4vw;bottom:calc(var(--vh)*2.6);width:22vw;opacity:.3">
+      </div>
+      <img class="b-land" src="assets/img/kv/h-land-sm.webp" alt="" aria-hidden="true">
+      <img class="b-front" src="assets/img/kv/h-front-sm.webp" alt="" aria-hidden="true">
+      <div class="b-ground">
+        <div>
+          <span class="b-hint" aria-hidden="true"><span data-dir-hint>往下捲</span><svg viewBox="0 0 24 24"><path data-dir-arr d="M6 9l6 6 6-6"/></svg></span>
+          <h1>歷年回顧</h1>
+          <p data-dir-txt>往下捲，往天上飛。越高，越早。</p>
+        </div>
+        <div class="b-now" data-lv="4"><a class="b-card" href="https://streetvoice.com/pages/saa/"><span class="b-thumb"><img src="assets/img/history/kv4-h.webp" alt="第四屆主視覺" width="1200" height="630"></span><span class="b-cap"><span><b>第四屆</b> <span class="tag">Now</span></span><i>2026</i></span></a></div>
+      </div>
+
+      <section class="b-isle" data-lv="3" style="bottom:calc(var(--vh)*1.2)">
+        <div class="b-isle__card"><img class="b-isle__cloud" src="assets/img/kv/h-cloud-1-sm.webp" alt="" aria-hidden="true"><a class="b-card" href="https://streetvoice.com/pages/saa/3rd/" target="_blank" rel="noopener"><span class="b-thumb"><img src="assets/img/history/kv3-h.webp" alt="第三屆主視覺" width="1200" height="630" loading="lazy"></span></a></div>
+        <div class="b-isle__txt"><i>2025</i><b>第三屆</b><small>StreetVoice Awards</small></div>
+      </section>
+      <section class="b-isle b-isle--r" data-lv="2" style="bottom:calc(var(--vh)*2.3)">
+        <div class="b-isle__card"><img class="b-isle__cloud" src="assets/img/kv/h-cloud-2-sm.webp" alt="" aria-hidden="true"><a class="b-card" href="https://streetvoice.com/pages/saa/2nd/" target="_blank" rel="noopener"><span class="b-thumb"><img src="assets/img/history/kv2-h.webp" alt="第二屆主視覺" width="1200" height="630" loading="lazy"></span></a></div>
+        <div class="b-isle__txt"><i>2024</i><b>第二屆</b><small>StreetVoice Awards</small></div>
+      </section>
+      <section class="b-isle" data-lv="1" style="bottom:calc(var(--vh)*3.3)">
+        <div class="b-isle__card"><img class="b-isle__cloud" src="assets/img/kv/h-cloud-1-sm.webp" alt="" aria-hidden="true"><span class="b-flag" aria-hidden="true"><span class="b-flag__cw"></span><img class="b-flag__pole" src="assets/img/kv/h-flag-pole2.webp" alt="" draggable="false"></span><a class="b-card" href="https://streetvoice.com/pages/saa/1st/" target="_blank" rel="noopener"><span class="b-thumb"><img src="assets/img/history/kv1-h.webp" alt="第一屆主視覺" width="1200" height="630" loading="lazy"></span></a></div>
+        <div class="b-isle__txt"><i>2023</i><b>第一屆</b><small>StreetVoice Awards</small></div>
+      </section>
+      <div class="b-sky-top" style="top:0"><div><button type="button" data-go="4" aria-label="降落回第四屆">點我降落<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6 6-6M6 12l6 6 6-6"/></svg></button></div></div>
+    </div>
+  </div>
+  <nav class="b-meter" aria-label="高度">
+    <span class="b-mark"></span>
+    <ol>
+      <li style="bottom:100%"><button type="button" data-go="1"><span>第一屆</span></button></li>
+      <li style="bottom:66.67%"><button type="button" data-go="2"><span>第二屆</span></button></li>
+      <li style="bottom:33.33%"><button type="button" data-go="3"><span>第三屆</span></button></li>
+      <li style="bottom:0"><button type="button" data-go="4"><span>第四屆</span></button></li>
+    </ol>
+  </nav>
+  <div class="b-spacer"></div>
+</main>
+
+<script>/* 12-02 雲變體產生器（只在 ?cloud=1|2|3 時動作；要放在下面捲動程式之前，它才抓得到新雲的 data-depth 視差） */
+(() => {
+  const v = document.documentElement.dataset.cloud; if (!v) return;
+  const world = document.querySelector('.b-world'), land = document.querySelector('.b-land'), sky = document.querySelector('.b-sky-top');
+  const SRC = { 1: 'assets/img/kv/h-cloud-1-sm.webp', 2: 'assets/img/kv/h-cloud-2-sm.webp' };
+  // 視差公式同捲動程式：位移 = 離頂端距離 ×(1−depth)×0.35。這裡反推「在高度 a 時，要出現在畫面底部往上 s 個螢幕高」該擺哪
+  const X = (a, s, d) => +(s + a + (3.3 - a) * (1 - d) * 0.35).toFixed(4);
+  const tone = (a) => (a >= 3 ? ' n2' : a >= 2 ? ' n1' : '');
+  // o: { img, a, s, sm(手機 s), d, w, wm, x(left/right 的 CSS), cls, before }
+  const cloud = (o) => {
+    const el = document.createElement('div');
+    el.className = `cl c${o.img}${tone(o.a)} ${o.cls || ''} ${/^left/.test(o.x) ? 'sd-l' : 'sd-r'}`;
+    el.dataset.a = o.a;
+    const n = world.querySelectorAll('.cl').length; el.style.setProperty('--dur', `${14 + (n * 2.3) % 7}s`); el.style.setProperty('--dl', `${-(n * 1.7) % 8}s`);
+    el.dataset.depth = o.d; el.setAttribute('aria-hidden', 'true');
+    el.style.cssText += `;${o.x};--b:${X(o.a, o.s, o.d)};--bm:${X(o.a, o.sm ?? o.s, o.d)};${o.w ? `--w:${o.w};` : ''}${o.wm ? `--wm:${o.wm};` : ''}${o.h ? `--h:${o.h};` : ''}${o.hm ? `--hm:${o.hm};` : ''}`;
+    el.innerHTML = `<img src="${SRC[o.img]}" alt="" decoding="async">`;
+    world.insertBefore(el, o.before || land);
+  };
+
+  if (v === '1') {
+    // 兩側框景：每屆一大（文字那側的畫面邊、壓在底部）＋一中（卡片那側底部）＋一小（文字側上方）；depth 1.5 ＝比卡片近
+    const D = 1.7; // 12-02 視差：1.5 → 2.1（要明顯）→ 1.7（嫌太激烈）
+    [[1.1, 'r'], [2.2, 'l'], [3.3, 'r']].forEach(([a, txtSide]) => {
+      const R = (img, x, s, sm, w, wm, cls) => cloud({ img, a, s, sm, d: D, w, wm, x, cls: `cl--drift ${cls || ''}` });
+      if (txtSide === 'r') {
+        R(2, 'right:-4vw', -.06, -.06, '40vw', '78vw');
+        R(1, 'left:-5vw', -.12, -.14, '27vw', '50vw', 'r');
+        R(2, 'right:-3vw', .6, .78, '17vw', '38vw', 'r');
+      } else {
+        R(1, 'left:-4vw', -.06, -.06, '40vw', '78vw');
+        R(2, 'right:-5vw', -.12, -.14, '27vw', '50vw', 'r');
+        R(1, 'left:-3vw', .6, .78, '17vw', '38vw', 'r');
+      }
+    });
+    // 地面那屏：右側遠方一朵（取代原本 .b-far）
+    cloud({ img: 2, a: 0, s: .28, sm: .5, d: .7, w: '24vw', wm: '50vw', x: 'right:-2vw', cls: 'cl--drift' });
+  }
+
+  if (v === '2') {
+    // 雲海：用主視覺兩張手繪雲排成一整排（直邊都朝右、被右邊下一朵蓋住），每屆兩排：後排高大在卡片後、前排矮小壓過卡片下緣
+    const row = (cls, n, k) => {
+      const el = document.createElement('div'); el.className = 'sea ' + cls; el.setAttribute('aria-hidden', 'true');
+      let h = '';
+      // 兩朵一組：h-cloud-2（直邊朝右）＋h-cloud-1（直邊朝左）直邊對直邊併成一大塊，組與組之間用雲尾的細絲接起來
+      // 每組大小、高低錯開（k＝每屆換一組起點），避免一整排長得一樣
+      const SZ = [1, .8, 1.14, .9, .74, 1.05], DY = [0, 30, -16, 18, 40, 6];
+      for (let i = 0; i < n; i++) { const j = (Math.floor(i / 2) + k) % 6, one = i % 2; h += `<img src="${SRC[one ? 1 : 2]}" alt="" decoding="async" class="${one ? 'p1' : 'p2'}" style="--k:${SZ[j] * (one ? .92 : 1)};margin-top:${DY[j] + (one ? 14 : 0)}px">`; }
+      el.innerHTML = h; return el;
+    };
+    document.querySelectorAll('.b-isle').forEach((isle, t) => isle.append(row('sea--back', 6, t * 2), row('sea--front', 8, t * 2 + 3)));
+    cloud({ img: 2, a: 0, s: .28, sm: .5, d: .7, w: '24vw', wm: '50vw', x: 'right:-2vw', cls: 'cl--drift' });
+  }
+
+  if (v === '3') {
+    // 遠：小、糊、淡（depth .4，直邊那側用漸層淡掉）
+    const far = (img, a, s, sm, w, wm, x) => cloud({ img, a, s, sm, d: .4, w, wm, x, cls: 'cl--far cl--drift' });
+    far(2, 0, .3, .5, '22vw', '48vw', 'right:6vw');
+    far(1, 1.1, .6, .8, '17vw', '38vw', 'right:8vw');
+    far(2, 2.2, .64, .8, '15vw', '36vw', 'left:20vw');
+    far(1, 3.3, .08, .04, '16vw', '36vw', 'right:12vw');
+    // 近：大、清楚（depth 1.8），停在兩屆正中間時橫過畫面；停靠時已滑出畫面，不擋卡片
+    const near = (img, a, x) => cloud({ img, a, s: .3, sm: .36, d: 1.8, h: '.6', hm: '.46', x, cls: 'cl--near', before: sky });
+    near(1, .55, 'left:-9vw'); near(2, 1.65, 'right:-9vw'); near(1, 2.75, 'left:-9vw');
+  }
+
+  // 12-02 使用者：上滑時，已經飛過的雲從原本位置慢慢往外漂（越往上漂越遠）；往回滑就漂回原位。還沒到的雲不動
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cls = [...world.querySelectorAll('.cl')].map((el) => ({ el, a: +el.dataset.a || 0, w: 0 }));
+    const se = document.scrollingElement;
+    let raf = 0;
+    const tick = () => {
+      const vh = innerHeight, max = se.scrollHeight - vh, upMode = document.documentElement.classList.contains('b-up'), alt = (upMode ? max - scrollY : scrollY) / vh; // 目前離地面幾個螢幕高
+      let moving = false;
+      cls.forEach((c) => {
+        const t = Math.max(0, Math.min(100, (alt - c.a) * 60)); // 飛過那朵雲 1 個螢幕高 → 漂出約 60
+        c.w += (t - c.w) * .1; if (Math.abs(t - c.w) > .3) moving = true; else c.w = t;
+        c.el.style.setProperty('--wh', c.w.toFixed(1));
+      });
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    addEventListener('load', tick);
+  }
+})();
+</script>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---- B：畫面固定，世界跟著捲動往下移（＝鏡頭往上飛）
+  {
+    const world = $('.b-world'), spacer = $('.b-spacer'), mark = $('.b-mark');
+    const pars = $$('[data-depth]').map((el) => ({ el, d: +el.dataset.depth }));
+    const LV = { 4: 0, 3: 1.1, 2: 2.2, 1: 3.3 }; // 12-02 使用者：高度尺等距 → 停靠高度也等距（原 1.0／2.0／3.3） // 每屆停在畫面中間時，畫面底部離地面幾個螢幕高
+    const btns = $$('.b-meter button');
+    let vh = 0, H = 0, raf = 0, sy = scrollY; // sy＝平滑後的捲動位置（12-02 參考 ux 版：每格追 14%，不回彈）
+    // 12-02 使用者：改「往上捲」（一打開在最底＝地面，往上捲往天上飛）；網址加 &dir=down 看舊的往下捲
+    const UP = new URLSearchParams(location.search).get('dir') !== 'down';
+    document.documentElement.classList.toggle('b-up', UP);
+    if (UP) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      $('[data-dir-txt]').textContent = '一起回顧這些年的風景吧！';
+      $('[data-dir-hint]').textContent = '往上滑';
+      $('[data-dir-arr]').setAttribute('d', 'M6 15l6-6 6 6');
+    }
+    const toY = (altPx) => (UP ? H - vh - altPx : altPx); // 高度（離地面幾 px）→ 捲動位置
+    let first = true;
+    const layout = () => {
+      const keep = H ? (UP ? H - vh - scrollY : scrollY) / vh : 0; // 改視窗大小時保留目前高度
+      vh = innerHeight; H = Math.round(vh * 4.3);
+      world.style.setProperty('--vh', vh + 'px'); world.style.height = H + 'px'; spacer.style.height = H + 'px';
+      if (UP && first) scrollTo(0, toY(0)); else if (!first) scrollTo(0, toY(keep * vh));
+      first = false;
+      sy = scrollY; update();
+    };
+    const update = () => {
+      raf = 0;
+      const t = scrollY;
+      sy = reduce || Math.abs(t - sy) < .5 ? t : sy + (t - sy) * .14;
+      if (sy !== t) raf = requestAnimationFrame(update);
+      const max = H - vh, y0 = Math.min(Math.max(sy, 0), max), y = UP ? max - y0 : y0, rem = max - y; // y＝離地面高度
+      world.style.transform = `translate3d(0,${-rem}px,0)`;
+      pars.forEach((p) => (p.el.style.transform = `translate3d(0,${rem * (1 - p.d) * 0.35}px,0)`));
+      const p = max ? y / max : 0;
+      mark.style.bottom = `${p * 100}%`;
+      const alt = y / vh;
+      let cur = 4, best = 1e9;
+      for (const k in LV) { const d = Math.abs(LV[k] - alt); if (d < best) { best = d; cur = k; } }
+      btns.forEach((b) => b.setAttribute('aria-current', b.dataset.go === String(cur)));
+    };
+    // 12-03 使用者：捲動再順一點 → 不用瀏覽器內建 smooth（速度忽快忽慢），改自己跑 1.1 秒緩進緩出；新的一跳從目前位置接著走
+    // 改前：分析/官網改前原版/history_捲動順改前_20261203.html
+    let anim = 0;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const go = (k) => {
+      const to = toY(LV[k] * vh);
+      cancelAnimationFrame(anim);
+      if (reduce) return scrollTo(0, to);
+      const from = scrollY, d = to - from, t0 = performance.now(), dur = 800; // 12-03 使用者嫌慢 1100→850；再嫌反應慢→800＋緩出
+      if (Math.abs(d) < 1) return;
+      const tick = (now) => { const t = Math.min(1, (now - t0) / dur); scrollTo(0, from + d * (1 - Math.pow(1 - t, 3))); if (t < 1) anim = requestAnimationFrame(tick); };
+      anim = requestAnimationFrame(tick);
+    };
+    $$('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+    // 鍵盤 Tab 到卡片時，捲到那一屆
+    $$('[data-lv]').forEach((s) => s.addEventListener('focusin', () => go(s.dataset.lv)));
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', layout);
+
+    // 12-02 使用者：往上滑一下就精準停在上一屆（一次一屆）。滾輪／觸控板／手指／方向鍵都接管成「跳一屆」
+    // 觸控板的慣性會連續送很多次滾動：跳一次後鎖住，等滾動停 180ms 且已過 700ms 才接受下一次
+    const ORDER = ['4', '3', '2', '1']; // 地面 → 天頂
+    const nearest = () => { const a = (UP ? H - vh - scrollY : scrollY) / vh; let k = '4', b = 1e9; for (const x in LV) { const d = Math.abs(LV[x] - a); if (d < b) { b = d; k = x; } } return k; };
+    let curK = null, locked = false, stepAt = 0, lastEv = 0;
+    const menuOpen = () => { const m = $('#menu'); return m && !m.hidden; };
+    const step = (up) => { // up＝往天上（較早的屆）
+      const i = ORDER.indexOf(locked && curK ? curK : nearest());
+      const j = Math.max(0, Math.min(ORDER.length - 1, i + (up ? 1 : -1)));
+      curK = ORDER[j]; locked = true; stepAt = performance.now();
+      go(curK);
+    };
+    // 12-03 反應慢：跳完 750→350ms 就接受下一次（還是要等滾動停 180ms 才算新的一下）
+    const gate = () => { const now = performance.now(), quiet = now - lastEv > 180; lastEv = now; if (locked && quiet && now - stepAt > 350) locked = false; return !locked; };
+    addEventListener('wheel', (e) => {
+      if (menuOpen() || e.ctrlKey) return; // 開選單或縮放時不接管
+      e.preventDefault();
+      if (Math.abs(e.deltaY) < 2) return;
+      if (gate()) step(UP ? e.deltaY < 0 : e.deltaY > 0);
+    }, { passive: false });
+    let ty = null;
+    addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', (e) => { if (!menuOpen()) e.preventDefault(); }, { passive: false });
+    addEventListener('touchend', (e) => {
+      if (ty === null || menuOpen()) return;
+      const dy = e.changedTouches[0].clientY - ty; ty = null;
+      if (Math.abs(dy) < 30) return;
+      locked = false; step(UP ? dy > 0 : dy < 0); // 手指往下拉＝畫面往上＝往天上
+    }, { passive: true });
+    addEventListener('keydown', (e) => {
+      if (menuOpen() || /input|textarea/i.test(e.target.tagName)) return;
+      const k = e.key, upKeys = ['ArrowUp', 'PageUp'], downKeys = ['ArrowDown', 'PageDown', ' '];
+      if (!upKeys.includes(k) && !downKeys.includes(k)) return;
+      e.preventDefault(); locked = false;
+      const toUp = upKeys.includes(k);
+      step(UP ? toUp : !toUp);
+    });
+    layout();
+  }
+
+})();
+</script>
+<script>/* 官網手機選單開關（不載 main.js，避免它攔截提案頁的錨點與捲動） */
+(() => {
+  const t = document.querySelector('.nav__toggle'), m = document.getElementById('menu'), n = document.querySelector('[data-nav]');
+  const set = (o) => {
+    t.setAttribute('aria-expanded', o); t.setAttribute('aria-label', o ? '關閉選單' : '開啟選單');
+    if (o) { m.hidden = false; requestAnimationFrame(() => m.classList.add('is-open')); }
+    else { m.classList.remove('is-open'); setTimeout(() => { if (!m.classList.contains('is-open')) m.hidden = true; }, 700); }
+    n.classList.toggle('is-menu', o);
+  };
+  t.addEventListener('click', () => set(t.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && t.getAttribute('aria-expanded') === 'true') { set(false); t.focus(); } });
+})();
+</script>
+<script>/* 12-03 歷年頁旗子飄動：照首頁 main.js 的 drawCloth（每一直欄各自上下位移、離旗桿越遠擺越大、波越晚到），每秒 30 張；離開畫面或分頁隱藏就停 */
+(() => {
+  const box = document.querySelector('.b-flag__cw'); if (!box) return;
+  const img = new Image(); let cv, ctx, M = 0, k = 1, on = false, t0 = performance.now(), last = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size() {
+    const W = img.naturalWidth, H = img.naturalHeight, shown = box.getBoundingClientRect().width * (devicePixelRatio || 1);
+    k = shown > 0 ? Math.min(1, Math.max(.25, shown / W)) : 1;
+    cv.width = Math.max(1, Math.round(W * k)); cv.height = Math.max(1, Math.round((H + M * 2) * k));
+  }
+  function draw(t) {
+    const W = img.naturalWidth, H = img.naturalHeight, Wd = cv.width, sw = W / Wd;
+    ctx.imageSmoothingQuality = 'high'; ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let x = 0; x < Wd; x++) {
+      const far = 1 - x / Math.max(1, Wd - 1);
+      const dy = t == null ? 0 : -((.4 + far * 2.6) / 100) * H * Math.cos((Math.PI * (t + 1.8 - far * 1.1)) / .9);
+      ctx.drawImage(img, x * sw, 0, sw, H, x, (M + dy) * k, 1, H * k);
+    }
+  }
+  function loop(now) { if (!on) return; requestAnimationFrame(loop); if (now - last < 32) return; last = now; draw((now - t0) / 1000); }
+  img.onload = () => {
+    const H = img.naturalHeight; M = Math.ceil(H * .03) + 2;
+    cv = document.createElement('canvas'); ctx = cv.getContext('2d');
+    cv.style.cssText = `position:absolute;left:0;width:100%;top:${(-M / H) * 100}%;height:${((H + M * 2) / H) * 100}%`;
+    box.appendChild(cv); size(); draw(still ? null : 0);
+    addEventListener('resize', () => { size(); draw(null); });
+    if (still) return;
+    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting && !document.hidden; if (on && !was) requestAnimationFrame(loop); }).observe(box);
+    document.addEventListener('visibilitychange', () => { const was = on; on = !document.hidden && box.getBoundingClientRect().bottom > 0; if (on && !was) requestAnimationFrame(loop); });
+  };
+  img.src = 'assets/img/kv/h-flag-cloth2.webp';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.DS_Store
+**/.DS_Store
+# icon 原圖（favicon-sv／apple-touch-icon-sv 的縮圖來源），不上傳（本機留著）
+assets/favicon.png
+# Playwright 驗收暫存
+.playwright-mcp
+.playwright-mcp/**
+# 12-03 已清掉沒用到的檔；之後本機另放的比較頁也用這個名字開頭就不會上傳
+變體_*.html
