@@ -1011,7 +1011,7 @@ html.lenis, html.lenis body { height: auto; }
 .js .loader__num { opacity: 0; transition: opacity .3s; }
 .js.fonts-ok .loader__num { opacity: 1; }
 /* 第二版：數字用自己放的 Archivo 斜體（Google 字型同一檔，只含英數），不等 Google 下載；STREETVOICE AWARDS 小字不再隱藏 */
-@font-face { font-family: "Archivo Loader"; src: url(../fonts/archivo-italic-latin.woff2) format("woff2"); font-style: italic; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; }
+@font-face { font-family: "Archivo Loader"; src: url(../fonts/archivo-loader-digits.woff2) format("woff2"); font-style: italic; font-weight: 400 900; font-stretch: 62% 125%; font-display: block; } /* 12-09 瘦身：只留 0～9 和 %、固定斜體 900／寬 125%（108KB→2KB，字形逐字比對相同） */
 .loader__num { font-family: "Archivo Loader", var(--f-display); }
 
 /* 12-01 使用者：卡片英文大字、驚訝線的深色部分（外框＋硬陰影）都改 50% 透明看看。

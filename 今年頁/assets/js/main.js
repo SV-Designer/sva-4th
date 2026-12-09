@@ -88,33 +88,41 @@
     flash.style.cssText = 'position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9999;will-change:opacity';
     document.body.appendChild(flash);
     // 用加速出場（不減速），避免 loading 底邊在畫面頂端拖成一條藍帶
-    tl.to(loader, { yPercent: -100, duration: 0.9, ease: 'power3.in' })
+    // 12-09 絲滑：原 power3.in 0.9 秒尾端每格跳 48px → power2.inOut 1 秒（每格最多約 30px）
+    tl.to(loader, { yPercent: -100, duration: 1, ease: 'power2.inOut' })
       .set(loader, { display: 'none' })
-      .from(imgs('sky'), { scale: 1.25, duration: 2.2 }, '<0.15')
-      .from('.kv__cloud-l .kv__cw', { xPercent: -28, scale: 1.15, duration: 2 }, '<0.05')
-      .from('.kv__cloud-r .kv__cw', { xPercent: 28, scale: 1.15, duration: 2 }, '<')
-      .from(imgs('land'), { yPercent: 40, duration: 1.8 }, '<0.1')
-      .from(imgs('front'), { yPercent: 70, duration: 1.6 }, '<0.08')
-      .from('.kv__flag .kv__fw', { yPercent: 70, duration: 1.6 }, '<')
+      // 12-09 方案 B（使用者錄影「還是卡」）：天空／雲／山／前景縮短，撞擊時大多已停，撞擊那一刻少很多圖層同時在動（原 2.2／2／1.8／1.6 秒）
+      .from(imgs('sky'), { scale: 1.25, duration: 1.4 }, '<0.15')
+      .from('.kv__cloud-l .kv__cw', { xPercent: -28, scale: 1.15, duration: 1.3 }, '<0.05')
+      .from('.kv__cloud-r .kv__cw', { xPercent: 28, scale: 1.15, duration: 1.3 }, '<')
+      .from(imgs('land'), { yPercent: 40, duration: 1.2 }, '<0.1')
+      .from(imgs('front'), { yPercent: 70, duration: 1.1 }, '<0.08')
+      .from('.kv__flag .kv__fw', { yPercent: 70, duration: 1.1 }, '<')
       // ① 撞擊：效果線從中心爆開、碎石從中心往外噴，畫面閃白＋大震（11-27 使用者要「衝撞感更大」第二輪加強）
       .addLabel('hit', '<0.35')
+      // 12-09 錄影：撞擊那 0.2 秒掉到每秒約 15 格。衝撞線／碎石／Logo 起始透明度原 0.001，換算只剩 0.26/255、瀏覽器（Firefox 系 WebRender）當成看不見而不畫，
+      // loading 預熱時就沒先送進顯示卡，撞擊時才第一次畫＝卡。改 0.02（約 5/255，縮很小又在 loading 後面，肉眼看不到）讓預熱真的畫到它們
       // 12-02 效能（使用者同意改樣子）：原本圓形遮罩從中心展開（每格重畫兩張大圖）→ 改成從同一個中心點放大爆開＋淡入（只動圖層，不重畫）
-      .fromTo(imgs('lines'), { scale: 0.35, opacity: 0.001, transformOrigin: '52% 42%' }, { scale: 1, opacity: 1, duration: 0.5, ease: 'expo.out', clearProps: 'transform,opacity' }, 'hit')
-      .from(imgs('rock'), { scale: 0.12, rotate: -8, opacity: 0.001, duration: 0.9, ease: 'expo.out', transformOrigin: '50% 50%' }, 'hit')
+      .fromTo(imgs('lines'), { scale: 0.35, opacity: 0.02, transformOrigin: '52% 42%' }, { scale: 1, opacity: 1, duration: 0.6, ease: 'power2.out', clearProps: 'transform,opacity' }, 'hit') // 12-09 絲滑：原 expo 0.5 秒第一格跳約 100px；彈出加快後 power2.out 0.6 秒（每格約 27px）
+      .from(imgs('rock'), { scale: 0.12, rotate: -8, opacity: 0.02, duration: 1.2, ease: 'power3.out', transformOrigin: '50% 50%' }, 'hit') // 12-09 絲滑：原 expo 0.9 秒第一格跳約 80px
       // 閃白：一層全畫面白底，只動不透明度（便宜，不卡）
       .fromTo(flash, { opacity: 0 }, { opacity: 0.6, duration: 0.05, ease: 'none', yoyo: true, repeat: 1, repeatDelay: 0.03, onComplete: () => flash.remove() }, 'hit')
       // 震動寫成同一段：大震（撞擊）→ 停一下 → 小震（Logo 落定）。分兩段的話，第一段 clearProps 後第二段會重讀置中位移，可能又偏掉
-      .fromTo('.kv__stage', { x: 0, y: 0, scale: 1 }, { keyframes: [
-        { x: -38, y: 24, scale: 1.07, duration: 0.06 }, { x: 32, y: -20, scale: 1.06, duration: 0.07 }, { x: -24, y: 15, scale: 1.045, duration: 0.08 },
-        { x: 16, y: -10, scale: 1.03, duration: 0.09 }, { x: -9, y: 6, scale: 1.018, duration: 0.1 }, { x: 4, y: -2, scale: 1.008, duration: 0.1 }, { x: 0, y: 0, scale: 1, duration: 0.1 },
-        { x: 0, y: 0, duration: 0.08 },
-        { x: -10, y: 6, duration: 0.06 }, { x: 7, y: -4, duration: 0.06 }, { x: -3, y: 2, duration: 0.06 }, { x: 0, y: 0, duration: 0.06 },
+      // 12-09 使用者「晃動不夠大」：錄影逐格看到撞擊那刻掉了約 0.13 秒，原本前兩下（各 0.06 秒）整個被吃掉。
+      // 改成幅度約 1.6 倍、每一下 0.09～0.16 秒、sine 緩進緩出（在最遠點多停一點），掉幾格也看得到；原版見 分析/官網改前原版/main_震動加大改前_20261209.js
+      .fromTo('.kv__stage', { x: 0, y: 0 }, { keyframes: [
+        // 12-09 方案 C（使用者：Zen 卡、其他瀏覽器更卡）：震動不再放大縮小。整個主視覺每格改縮放＝所有圖每格重畫，是撞擊卡頓的頭號嫌疑；只位移＝只搬圖層。
+        // 失去放大後邊緣可能露出 .kv 底色漸層一瞬間，y 幅度收小以減少底部露邊
+        { x: -64, y: 22, duration: 0.09, ease: 'power2.out' }, { x: 54, y: -18, duration: 0.11, ease: 'sine.inOut' }, { x: -42, y: 14, duration: 0.12, ease: 'sine.inOut' },
+        { x: 28, y: -9, duration: 0.13, ease: 'sine.inOut' }, { x: -16, y: 5, duration: 0.14, ease: 'sine.inOut' }, { x: 6, y: -2, duration: 0.15, ease: 'sine.inOut' }, { x: 0, y: 0, duration: 0.16, ease: 'sine.inOut' },
+        { x: 0, y: 0, duration: 0.06, ease: 'sine.inOut' },
+        { x: -14, y: 5, duration: 0.08, ease: 'sine.inOut' }, { x: 9, y: -3, duration: 0.09, ease: 'sine.inOut' }, { x: -4, y: 1, duration: 0.09, ease: 'sine.inOut' }, { x: 0, y: 0, duration: 0.1, ease: 'sine.inOut' },
       ], ease: 'none' }, 'hit')
       // 旗子從屋頂後面升起
       .from(M('flag'), { yPercent: 60, duration: 1.3 }, 'hit')
       // ② Logo 跟效果線同時出（使用者 11-27 要的）；彈得更快更猛
       .addLabel('logo', 'hit')
-      .from(imgs('logo'), { scale: 0.15, rotate: -18, yPercent: 30, opacity: 0.001, duration: 0.6, ease: 'back.out(2.6)', transformOrigin: '50% 60%' }, 'logo')
+      .from(imgs('logo'), { scale: 0.15, rotate: -18, yPercent: 30, opacity: 0.02, duration: 0.6, ease: 'back.out(1.7)', transformOrigin: '50% 60%' }, 'logo') // 12-09 絲滑：原 back.out(2.6) 0.6 秒；使用者「彈出要快一點」0.8→0.6（每格約 37px）
       .from('.hero__num span', { yPercent: 110, opacity: 0, stagger: 0.07, duration: 1.1 }, 'logo+=0.2')
       .from('.hero__title', { opacity: 0, letterSpacing: '1.4em', duration: 1.4 }, '<0.15')
       .from('.hero__cats li', { y: 30, opacity: 0, stagger: 0.08, duration: 1 }, '<0.1')
@@ -553,7 +561,9 @@
   }
   ticker();
 
-  ready.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => {
+  // 12-09 開場預熱（使用者選 A）：Zen 錄影裡撞擊那一刻頓約 0.3 秒＝衝撞線／碎石／Logo 大圖第一次上畫面。
+  // 圖都載好後把 loading 蓋板設 99% 不透明，瀏覽器就得先把底下整個主視覺畫一次（送進顯示卡），撞擊時不再是第一次；透出 1% 肉眼看不出
+  ready.then(() => { if (loader) loader.style.opacity = '0.99'; }).then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))).then(() => {
     pctEl.textContent = '100';
     heroScroll();
     heroJump();
