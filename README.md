@@ -9,4 +9,4 @@
 
 測試站：https://sva-4th.sv-design.workers.dev
 
-待補資訊：年度評審團推薦、footer Logo、引用測試站連結改正式站
+待補資訊：年度評審團推薦、footer Logo、引用測試站連結改正式站（2026-12-09）
